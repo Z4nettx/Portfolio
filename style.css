@@ -235,6 +235,9 @@ h3:first-child { margin-top: 0; }
 .layer li button { position: absolute; inset: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .layer li span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .layer li:focus-within { border-color: var(--accent); }
+@media (min-width: 1100px) {
+  .layer ul { --tile: clamp(164px, 11vw, 200px); }
+}
 @media (hover: hover) {
   .layer li::after {
     content: "Clique para ver mais";

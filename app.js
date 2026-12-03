@@ -187,27 +187,35 @@ function el(tag, props = {}, ...children) {
   });
 })();
 
-/* Stack em funil: cada linha tem menos cards que a de cima, em qualquer largura */
-document.querySelectorAll('.layer ul').forEach((list) => {
-  const style = getComputedStyle(list);
-  const tile = parseFloat(style.getPropertyValue('--tile'));
-  const items = [...list.children];
-  let widest = 1;
-  while ((widest * (widest + 1)) / 2 < items.length) widest += 1;
+/* Stack em funil: cada linha tem menos cards que a de cima, e a primeira cresce com a largura da tela */
+function buildFunnels() {
+  document.querySelectorAll('.layer ul').forEach((list) => {
+    const items = [...list.children];
+    let narrowest = 1;
+    while ((narrowest * (narrowest + 1)) / 2 < items.length) narrowest += 1;
 
-  // Cada card ocupa duas meias colunas, o que permite centralizar linhas pares e ímpares.
-  list.style.gridTemplateColumns = `repeat(${widest * 2}, minmax(0, 1fr))`;
-  list.style.maxWidth = `calc(${widest * tile}px + ${widest - 1} * ${style.getPropertyValue('--gap')})`;
+    // 128px é a menor largura confortável de um card e 10px o espaço entre eles.
+    const fit = Math.floor((list.parentElement.clientWidth + 10) / 138);
+    // Metade mais um fecha o funil em duas linhas; só vale quando cabe inteira, senão sobraria card sozinho.
+    const wide = Math.floor(items.length / 2) + 1;
+    const widest = fit >= wide ? Math.max(narrowest, wide) : narrowest;
 
-  for (let first = 0, row = 1; first < items.length; row += 1) {
-    const line = items.slice(first, first + widest - row + 1);
-    line.forEach((item, i) => {
-      item.style.gridRow = row;
-      item.style.gridColumn = `${widest - line.length + 1 + i * 2} / span 2`;
-    });
-    first += line.length;
-  }
-});
+    // Cada card ocupa duas meias colunas, o que permite centralizar linhas pares e ímpares.
+    list.style.gridTemplateColumns = `repeat(${widest * 2}, minmax(0, 1fr))`;
+    list.style.maxWidth = `calc(${widest} * var(--tile) + ${widest - 1} * var(--gap))`;
+
+    for (let first = 0, row = 1; first < items.length; row += 1) {
+      const line = items.slice(first, first + widest - row + 1);
+      line.forEach((item, i) => {
+        item.style.gridRow = row;
+        item.style.gridColumn = `${widest - line.length + 1 + i * 2} / span 2`;
+      });
+      first += line.length;
+    }
+  });
+}
+addEventListener('resize', buildFunnels);
+buildFunnels();
 
 /* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo */
 (() => {
