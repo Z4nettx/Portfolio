@@ -208,7 +208,7 @@ h3:first-child { margin-top: 0; }
 
 .layer { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
 .layer h3 { margin: 0; text-align: center; }
-.layer ul { --tile: 132px; list-style: none; display: grid; width: 100%; margin-inline: auto; gap: 10px; }
+.layer ul { --tile: 132px; --gap: 10px; list-style: none; display: grid; width: 100%; margin-inline: auto; gap: var(--gap); }
 .layer li {
   display: flex;
   flex-direction: column;
@@ -233,6 +233,7 @@ h3:first-child { margin-top: 0; }
 .layer li:hover :is(img, svg) { transform: scale(1.12); }
 .layer li { position: relative; cursor: pointer; }
 .layer li button { position: absolute; inset: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.layer li span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .layer li:focus-within { border-color: var(--accent); }
 @media (hover: hover) {
   .layer li::after {
@@ -340,8 +341,9 @@ h3:first-child { margin-top: 0; }
 
 @media (max-width: 640px) {
   .layer { gap: 12px; }
-  .layer ul { --tile: 100px; }
-  .layer li { padding-inline: 0; font-size: .75rem; }
+  .layer ul { gap: 5px; }
+  .layer li { gap: 6px; min-height: 76px; padding: 8px 1px; border-radius: 10px; font-size: clamp(.55rem, 2.5vw, .75rem); }
+  .layer li img, .layer li svg { width: 28px; height: 28px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card.featured { grid-column: auto; }
   nav { gap: 0; }

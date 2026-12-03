@@ -174,7 +174,8 @@ function el(tag, props = {}, ...children) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 
   document.querySelectorAll('.layer li').forEach((tile) => {
-    const name = tile.querySelector('span').textContent;
+    // O hífen opcional (U+00AD) só serve para a quebra de linha e não entra no nome.
+    const name = tile.querySelector('span').textContent.replaceAll('­', '');
     const button = el('button', { type: 'button', ariaLabel: `${name}: ver mais`, ariaHasPopup: 'dialog' });
     button.addEventListener('click', () => {
       $('#tech-icon').replaceChildren(tile.querySelector('img, svg').cloneNode(true));
@@ -186,43 +187,27 @@ function el(tag, props = {}, ...children) {
   });
 })();
 
-/* Stack em funil: cada linha tem menos cards que a de cima */
-(() => {
-  const lists = [...document.querySelectorAll('.layer ul')];
+/* Stack em funil: cada linha tem menos cards que a de cima, em qualquer largura */
+document.querySelectorAll('.layer ul').forEach((list) => {
+  const style = getComputedStyle(list);
+  const tile = parseFloat(style.getPropertyValue('--tile'));
+  const items = [...list.children];
+  let widest = 1;
+  while ((widest * (widest + 1)) / 2 < items.length) widest += 1;
 
-  function funnel(list) {
-    const style = getComputedStyle(list);
-    const tile = parseFloat(style.getPropertyValue('--tile'));
-    const gap = parseFloat(style.columnGap);
-    const items = [...list.children];
-    const fits = Math.max(1, Math.floor((list.parentElement.clientWidth + gap) / (tile + gap)));
-    let top = 1;
-    while ((top * (top + 1)) / 2 < items.length) top += 1;
-    const widest = Math.min(top, fits);
+  // Cada card ocupa duas meias colunas, o que permite centralizar linhas pares e ímpares.
+  list.style.gridTemplateColumns = `repeat(${widest * 2}, minmax(0, 1fr))`;
+  list.style.maxWidth = `calc(${widest * tile}px + ${widest - 1} * ${style.getPropertyValue('--gap')})`;
 
-    // Cada card ocupa duas meias colunas, o que permite centralizar linhas pares e ímpares.
-    list.style.gridTemplateColumns = `repeat(${widest * 2}, minmax(0, 1fr))`;
-    // Se a tela cortou a largura do funil, os cards usam todo o espaço que sobrou.
-    list.style.maxWidth = widest < top ? '' : `${widest * tile + (widest - 1) * gap}px`;
-
-    let size = widest;
-    for (let first = 0, row = 1; first < items.length; row += 1) {
-      const line = items.slice(first, first + size);
-      line.forEach((item, i) => {
-        item.style.gridRow = row;
-        item.style.gridColumn = `${widest - line.length + 1 + i * 2} / span 2`;
-      });
-      first += line.length;
-      // Em tela estreita, repete a largura máxima até o restante caber num triângulo.
-      const below = size - 1;
-      if (below && items.length - first <= (below * (below + 1)) / 2) size = below;
-    }
+  for (let first = 0, row = 1; first < items.length; row += 1) {
+    const line = items.slice(first, first + widest - row + 1);
+    line.forEach((item, i) => {
+      item.style.gridRow = row;
+      item.style.gridColumn = `${widest - line.length + 1 + i * 2} / span 2`;
+    });
+    first += line.length;
   }
-
-  const arrange = () => lists.forEach(funnel);
-  arrange();
-  addEventListener('resize', arrange);
-})();
+});
 
 /* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo */
 (() => {
