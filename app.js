@@ -186,6 +186,44 @@ function el(tag, props = {}, ...children) {
   });
 })();
 
+/* Stack em funil: cada linha tem menos cards que a de cima */
+(() => {
+  const lists = [...document.querySelectorAll('.layer ul')];
+
+  function funnel(list) {
+    const style = getComputedStyle(list);
+    const tile = parseFloat(style.getPropertyValue('--tile'));
+    const gap = parseFloat(style.columnGap);
+    const items = [...list.children];
+    const fits = Math.max(1, Math.floor((list.parentElement.clientWidth + gap) / (tile + gap)));
+    let top = 1;
+    while ((top * (top + 1)) / 2 < items.length) top += 1;
+    const widest = Math.min(top, fits);
+
+    // Cada card ocupa duas meias colunas, o que permite centralizar linhas pares e ímpares.
+    list.style.gridTemplateColumns = `repeat(${widest * 2}, minmax(0, 1fr))`;
+    // Se a tela cortou a largura do funil, os cards usam todo o espaço que sobrou.
+    list.style.maxWidth = widest < top ? '' : `${widest * tile + (widest - 1) * gap}px`;
+
+    let size = widest;
+    for (let first = 0, row = 1; first < items.length; row += 1) {
+      const line = items.slice(first, first + size);
+      line.forEach((item, i) => {
+        item.style.gridRow = row;
+        item.style.gridColumn = `${widest - line.length + 1 + i * 2} / span 2`;
+      });
+      first += line.length;
+      // Em tela estreita, repete a largura máxima até o restante caber num triângulo.
+      const below = size - 1;
+      if (below && items.length - first <= (below * (below + 1)) / 2) size = below;
+    }
+  }
+
+  const arrange = () => lists.forEach(funnel);
+  arrange();
+  addEventListener('resize', arrange);
+})();
+
 /* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo */
 (() => {
   const projects = [
@@ -257,12 +295,19 @@ function copyEmail() {
 $('#copy-email').addEventListener('click', copyEmail);
 
 const navLinks = [...document.querySelectorAll('nav a')];
-const observer = new IntersectionObserver((entries) => {
-  entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
-    navLinks.forEach((link) => link.setAttribute('aria-current', link.hash === `#${target.id}`));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
+// O contato fica dentro da trajetória, então vale a última área que cruza o meio da tela.
+const areas = [...document.querySelectorAll('main > section'), $('#contato')];
+function markSection() {
+  const middle = innerHeight / 2;
+  const current = areas.filter((area) => {
+    const box = area.getBoundingClientRect();
+    return box.top <= middle && box.bottom > middle;
+  }).pop();
+  navLinks.forEach((link) => link.setAttribute('aria-current', link.hash === `#${current?.id}`));
+}
+addEventListener('scroll', markSection, { passive: true });
+addEventListener('resize', markSection);
+markSection();
 
 /* Atalhos pelo teclado (Ctrl K) */
 (() => {
