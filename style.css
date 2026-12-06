@@ -42,6 +42,30 @@ a { color: inherit; }
   backdrop-filter: blur(12px);
 }
 nav { display: flex; justify-content: center; gap: clamp(4px, 3vw, 32px); }
+/* Só aparece com mouse e tela larga: no toque não há Ctrl, e no estreito ele cobriria o menu */
+.shortcut { display: none; }
+@media (hover: hover) and (min-width: 1100px) {
+  .shortcut {
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 6px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: 500 .9rem var(--body);
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .shortcut:hover { color: var(--text); border-color: var(--accent); }
+  .shortcut kbd { padding: 3px 8px; border-radius: 999px; background: var(--panel); color: var(--text); font: 600 .8rem var(--body); }
+}
 nav a { position: relative; padding: 10px 8px; text-decoration: none; color: var(--muted); font-weight: 500; transition: color .2s; }
 nav a::after {
   content: "";
@@ -67,7 +91,7 @@ nav a:hover::after, nav a:focus-visible::after, nav a[aria-current="true"]::afte
   padding: 32px var(--gutter);
 }
 .hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.hero-text p { max-width: 48ch; font-size: 1.2rem; text-align: justify; hyphens: auto; }
+.hero-text p { max-width: 48ch; font-size: 1.2rem; text-wrap: pretty; }
 
 .scene { position: relative; width: 100%; padding: 24px 0 40px; }
 .shot { position: relative; }
@@ -75,9 +99,14 @@ nav a:hover::after, nav a:focus-visible::after, nav a[aria-current="true"]::afte
 .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
 .slides img.active { opacity: 1; }
 .dots { position: absolute; right: 12px; bottom: 6px; display: flex; padding: 0 6px; border-radius: 999px; background: rgb(20 19 43 / .75); }
-.dots button { display: grid; place-items: center; width: 24px; height: 32px; border: 0; background: none; cursor: pointer; }
-.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: var(--muted); transition: width .25s, background-color .25s; }
+.dots button { display: grid; place-items: center; width: 28px; height: 44px; border: 0; background: none; cursor: pointer; }
+.dots button:not(.toggle)::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: var(--muted); transition: width .25s, background-color .25s; }
 .dots button[aria-current="true"]::before { width: 20px; background: var(--accent); }
+.dots .toggle { width: 40px; margin-right: 2px; border-right: 1px solid var(--line); }
+.toggle svg { width: 18px; height: 18px; fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.toggle:hover svg { stroke: var(--accent); }
+.toggle .i-play, .toggle.paused .i-pause { display: none; }
+.toggle.paused .i-play { display: inline; }
 .badge { position: absolute; }
 .badge > * { display: block; }
 .badge-logo { left: -20px; bottom: 0; width: clamp(130px, 40%, 220px); }
@@ -196,15 +225,20 @@ h3:first-child { margin-top: 0; }
 }
 .tip::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 7px solid transparent; border-top-color: var(--accent); }
 .card:hover .tip, .card:focus-within .tip { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
-.site { position: relative; z-index: 3; display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+.site { position: relative; z-index: 3; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
 .card:has(.site:hover) .tip, .card:has(.site:focus-visible) .tip { opacity: 0; }
 .team { margin-top: 16px; overflow: hidden; border-radius: 16px; }
 .team img { display: block; width: 100%; height: auto; border-radius: 16px; transition: transform .4s; }
 .team:hover img { transform: scale(1.04); }
 .team figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
-.card-body { padding: 20px; }
+.card-body { flex: 1; display: flex; flex-direction: column; padding: 20px; }
 .card h3 { margin: 0 0 8px; color: var(--text); font-size: 1.15rem; }
 .card p { color: var(--muted); font-size: 1rem; }
+.card .role { margin-top: 12px; color: var(--text); font-size: .95rem; }
+.card .role strong { color: var(--accent); font-weight: 600; }
+/* margin-top: auto empurra as etiquetas para o rodapé, alinhadas entre os cards da mesma linha */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 16px; }
+.tags li { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: .8rem; font-weight: 500; }
 
 .layer { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
 .layer h3 { margin: 0; text-align: center; }
@@ -235,12 +269,14 @@ h3:first-child { margin-top: 0; }
 .layer li button { position: absolute; inset: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .layer li span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .layer li:focus-within { border-color: var(--accent); }
+/* Etiqueta "+N" dos frameworks: há mais ferramentas dentro do modal */
+.layer li .more { position: absolute; top: 8px; right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--night); font: 600 .75rem/1.5 var(--display); }
 @media (min-width: 1100px) {
   .layer ul { --tile: clamp(164px, 11vw, 200px); }
 }
 @media (hover: hover) {
   .layer li::after {
-    content: "Clique para ver mais";
+    content: "Clique para ver o que faço";
     position: absolute;
     left: 50%;
     bottom: calc(100% + 8px);
@@ -273,8 +309,10 @@ h3:first-child { margin-top: 0; }
 .tech::backdrop { background: rgb(8 7 22 / .65); backdrop-filter: blur(8px); }
 .tech[open]::backdrop { animation: fade .25s; }
 @keyframes fade { from { opacity: 0; } }
-.tech-box { position: relative; padding: 44px 20px 28px; }
-.tech-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; background: var(--night); cursor: pointer; transition: border-color .2s, background-color .2s, transform .25s; }
+.tech-box { position: relative; padding: 0 20px 28px; }
+/* O fechar fica grudado no topo: nos modais longos, no celular, ele não some ao rolar */
+.tech-box > form { position: sticky; top: 0; z-index: 1; height: 44px; }
+.tech-close { position: absolute; top: 10px; right: -10px; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; background: var(--night); cursor: pointer; transition: border-color .2s, background-color .2s, transform .25s; }
 .tech-close svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
 .tech-close:hover { background: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
 .tech-close:hover svg { stroke: var(--night); }
@@ -282,6 +320,14 @@ h3:first-child { margin-top: 0; }
 .tech-icon svg { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tech h3 { margin: 12px 0 8px; }
 .tech p { color: var(--muted); font-size: .95rem; text-wrap: balance; }
+/* Frameworks: o modal alarga e lista as ferramentas usadas dentro deles */
+.tech:has(.tech-parts li) { width: min(560px, calc(100% - 32px)); }
+.tech-parts { list-style: none; display: grid; gap: 14px; text-align: left; }
+.tech-parts:not(:empty) { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.tech-parts li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.tech-parts svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tech-parts strong { display: block; font: 600 .95rem var(--display); color: var(--text); }
+.tech-parts span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .journey { padding-bottom: 128px; }
@@ -333,6 +379,32 @@ h3:first-child { margin-top: 0; }
 }
 .toast.show { transform: translate(-50%, 0); visibility: visible; }
 
+/* Progresso da leitura: a barra cresce da esquerda conforme a rolagem */
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); scale: 0 1; transform-origin: left; }
+
+/* Entrada na rolagem. O JS só põe .reveal quando vai animar, então sem JS nada fica escondido.
+   Usa translate e scale separados para não brigar com o transform do hover dos cards.
+   O fill backwards segura o estado inicial durante o atraso e solta tudo no fim. */
+.reveal:not(.shown) { opacity: 0; }
+.reveal.shown { animation: rise .7s cubic-bezier(.2, .7, .2, 1) var(--delay, 0ms) backwards; }
+h2.reveal.shown { animation-name: unveil; animation-duration: .8s; }
+.card.reveal.shown, .layer li.reveal.shown { animation-name: pop; }
+.timeline li.reveal.shown, .learned li.reveal.shown { animation-name: slide; }
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes unveil { from { opacity: 0; translate: 0 .4em; clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
+@keyframes pop { from { opacity: 0; translate: 0 32px; scale: .94; } }
+@keyframes slide { from { opacity: 0; translate: -28px 0; } }
+
+/* Menos movimento: o conteúdo continua igual, só sem animação e sem rolagem suave */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .name-line { font-size: 15vw; }
@@ -347,6 +419,7 @@ h3:first-child { margin-top: 0; }
   .layer ul { gap: 5px; }
   .layer li { gap: 6px; min-height: 76px; padding: 8px 1px; border-radius: 10px; font-size: clamp(.55rem, 2.5vw, .75rem); }
   .layer li img, .layer li svg { width: 28px; height: 28px; }
+  .layer li .more { top: 4px; right: 4px; padding: 0 5px; font-size: .6rem; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card.featured { grid-column: auto; }
   nav { gap: 0; }

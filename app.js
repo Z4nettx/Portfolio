@@ -1,5 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 
+// Quem pede menos movimento no sistema não recebe parallax, letras pulando nem fotos trocando sozinhas.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -21,7 +24,7 @@ function el(tag, props = {}, ...children) {
   let introStart = null;
 
   function paint({ span, near, current }) {
-    span.style.transform = `translateY(${current * -0.12}em)`;
+    span.style.transform = reduceMotion.matches ? '' : `translateY(${current * -0.12}em)`;
     span.style.color = current > 0.01 ? `color-mix(in srgb, var(${near}) ${current * 100}%, currentcolor)` : '';
   }
 
@@ -61,6 +64,7 @@ function el(tag, props = {}, ...children) {
 
   document.fonts.ready.then(() => {
     fit();
+    if (reduceMotion.matches) return;
     introStart = performance.now();
     wake();
   });
@@ -82,7 +86,7 @@ function el(tag, props = {}, ...children) {
   const hero = $('.hero');
   const layers = [...document.querySelectorAll('.scene [data-depth]')];
   const move = (x, y) => layers.forEach((layer) => {
-    const depth = Number(layer.dataset.depth);
+    const depth = reduceMotion.matches ? 0 : Number(layer.dataset.depth);
     layer.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
   });
   hero.addEventListener('pointermove', (event) => {
@@ -91,19 +95,36 @@ function el(tag, props = {}, ...children) {
   hero.addEventListener('pointerleave', () => move(0, 0));
 })();
 
-/* Carrossel de fotos: avança sozinho e para enquanto o ponteiro ou o foco estão nele */
+/* Carrossel de fotos: avança sozinho, para enquanto o ponteiro ou o foco estão nele
+   e tem um botão de pausa, que é o único jeito de parar no toque */
 (() => {
   const shot = $('.shot');
   const slides = [...shot.querySelectorAll('.slides img')];
   let active = 0;
   let timer = 0;
+  // Pausa escolhida pela pessoa: vale até ela retomar, mesmo depois que o ponteiro sai.
+  let stopped = reduceMotion.matches;
 
   const dots = slides.map((_, i) => {
     const dot = el('button', { type: 'button', ariaLabel: `Ver foto ${i + 1} de ${slides.length}` });
     dot.addEventListener('click', () => show(i));
     return dot;
   });
-  $('.dots').append(...dots);
+
+  const toggle = el('button', { type: 'button', className: 'toggle' });
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg>';
+  function label() {
+    toggle.ariaLabel = stopped ? 'Retomar a troca de fotos' : 'Pausar a troca de fotos';
+    toggle.classList.toggle('paused', stopped);
+  }
+  // O clique é uma escolha explícita, por isso retoma mesmo com o ponteiro ou o foco em cima.
+  toggle.addEventListener('click', () => {
+    stopped = !stopped;
+    label();
+    if (stopped) pause(); else play();
+  });
+  label();
+  $('.dots').append(toggle, ...dots);
 
   function show(i) {
     active = i;
@@ -114,7 +135,7 @@ function el(tag, props = {}, ...children) {
   const pause = () => clearInterval(timer);
   const play = () => {
     pause();
-    timer = setInterval(() => show((active + 1) % slides.length), 4500);
+    if (!stopped) timer = setInterval(() => show((active + 1) % slides.length), 4500);
   };
   shot.addEventListener('pointerenter', pause);
   shot.addEventListener('pointerleave', play);
@@ -125,48 +146,65 @@ function el(tag, props = {}, ...children) {
   play();
 })();
 
-/* Stack: cada card abre uma explicação de onde a tecnologia entrou */
+/* Stack: cada card abre o que eu faço com a tecnologia.
+   Nos frameworks, parts lista as ferramentas que uso dentro deles, com o ícone do sprite. */
 (() => {
   const details = {
-    'Laravel': 'Framework de PHP que usei em APIs REST e portais seguros: criar, ler, editar, excluir, filtrar e ordenar.',
-    'PHP': 'Linguagem que usei para criar sistemas back-end com rotas, middlewares e CRUD completo.',
-    'Eloquent ORM': 'Nas provas das olimpíadas, me ajudava a buscar e salvar informações no banco de dados.',
-    'Migrations e Seeds': 'Montam as tabelas do banco e já preenchem os primeiros dados, sem fazer tudo à mão.',
-    'Form Requests': 'Nas provas das olimpíadas, conferiam se os formulários foram preenchidos do jeito certo.',
-    'API Resources': 'Organizam o que o sistema responde. Usei junto com a autenticação de usuários pelo Sanctum.',
-    'Middlewares': 'Funcionam como uma portaria: conferem e anotam cada pedido antes de ele passar.',
-    'PDO e MVC sem framework': 'Organizei o código em partes (dados, telas e regras) sem usar ferramentas prontas.',
-    'Node.js': 'Permite usar JavaScript no servidor, como alternativa ao PHP.',
-    'Express': 'Usei pouco, em projetos JavaScript que precisavam conversar com o banco de dados.',
-    'JavaScript': 'Dá vida às páginas: reage a cliques e muda o conteúdo sem precisar recarregar.',
-    'Fetch e Axios': 'Buscam informações em outros sistemas e trazem a resposta para a tela.',
-    'async/await': 'Faz o site esperar uma resposta chegar sem travar a tela.',
-    'Vue': 'Cria telas que se atualizam sozinhas. Usei em projetos das olimpíadas e no Liveable.',
-    'Componentização': 'Dividir a tela em peças que posso reaproveitar, como blocos de montar.',
-    'Composition API': 'Um jeito de escrever o Vue que deixa cada parte da tela mais organizada.',
-    'Vue Router': 'Nas olimpíadas, fazia a troca entre páginas sem recarregar o site inteiro.',
-    'Pinia': 'Estava nos meus projetos Vue das olimpíadas. Guarda dados que várias telas usam.',
-    'HTML e CSS': 'O HTML monta o conteúdo da página e o CSS cuida da aparência e das animações.',
-    'Flexbox e Grid': 'Organizam os elementos na tela para o site se ajustar a cada tamanho.',
-    'Mobile-first': 'Pensar primeiro no celular: botões fáceis de tocar e tudo legível na tela pequena.',
-    'Bootstrap': 'Peças visuais prontas, que fazem ganhar tempo na montagem das telas.',
-    'MySQL': 'Onde as informações do sistema ficam guardadas e organizadas.',
-    'SQLite': 'Um banco de dados simples, em um único arquivo. Usei em alguns projetos Laravel.',
-    'Modelagem relacional': 'Planejar como as informações se ligam, como cada pedido ao seu cliente.',
-    'Consultas de agregação': 'Perguntas ao banco que somam e contam, para gerar totais e relatórios.',
-    'Transações': 'Várias gravações valem juntas: se uma falhar, nenhuma é salva.',
-    'Dumps e seeds': 'Uma cópia pronta do banco e dos dados iniciais, para recriar tudo na entrega.',
-    'Hash com Bcrypt ou Argon2': 'A senha é embaralhada antes de ser guardada, e ninguém consegue lê-la.',
-    'Token Bearer': 'Como um crachá digital: depois de entrar, ele mostra quem você é e o que pode fazer.',
-    'Rate limit': 'Limita tentativas repetidas e bloqueia por um tempo quem insiste demais.',
-    'Consultas preparadas': 'Impedem que alguém digite comandos em um formulário para invadir o banco.',
-    'Middleware de auditoria': 'Um diário do sistema, que registra o que foi feito dentro dele.',
-    'Linux com Apache': 'O computador servidor onde eu colocava as provas no ar. Um endereço errado zerava a nota.',
-    'Docker Containers': 'Ambientes isolados, como caixas separadas, onde eu entregava as provas à distância.',
-    'Firefox Developer Edition': 'O navegador usado para corrigir as provas, onde eu testava tudo antes de entregar.',
-    'PhpStorm': 'Programa onde escrevo o código que roda no servidor.',
-    'WebStorm': 'Programa onde escrevo o código das telas.',
-    'MySQL Workbench': 'Programa para desenhar e consultar o banco de dados de forma visual.',
+    'Laravel': {
+      text: 'Meu framework principal no back-end. Construo APIs REST completas nele: autenticação, validação, regras de negócio e respostas em JSON.',
+      parts: [
+        ['i-orm', 'Eloquent ORM', 'Modelo as tabelas e seus relacionamentos para buscar, filtrar e salvar dados sem escrever SQL à mão.'],
+        ['i-migration', 'Migrations e Seeds', 'Crio o banco inteiro por código e já preencho com dados de teste, para recriar tudo com um comando.'],
+        ['i-form', 'Form Requests', 'Valido cada formulário numa classe própria, então o controller só recebe dado já conferido.'],
+        ['i-api', 'API Resources', 'Padronizo as respostas JSON e controlo quais campos cada rota devolve.'],
+        ['i-filter', 'Middlewares', 'Confiro login e permissão antes de liberar as rotas e registro as ações feitas.'],
+      ],
+    },
+    'PHP': { text: 'Programo em PHP orientado a objetos e faço back-ends completos, com login, painel de administrador e CRUD.' },
+    'PDO e MVC sem framework': { text: 'Sei montar um sistema do zero sem framework, separando à mão rotas, controllers, models com PDO e views.' },
+    'Node.js': { text: 'Usei pouco, para rodar JavaScript no servidor em projetos pequenos. No back-end, meu foco é o Laravel.' },
+    'Express': { text: 'Montei rotas simples ligando projetos JavaScript ao banco de dados. Uso pontual, bem menor que o de Laravel.' },
+    'JavaScript': { text: 'Uso para deixar as páginas interativas: reagir a cliques, montar conteúdo na tela e conversar com APIs sem recarregar.' },
+    'Fetch e Axios': { text: 'Ligo as telas às APIs, enviando o token de login no cabeçalho e tratando cada resposta.' },
+    'async/await': { text: 'Escrevo as chamadas às APIs de forma assíncrona, esperando a resposta sem travar a tela e mostrando o erro quando algo falha.' },
+    'Vue': {
+      text: 'Meu framework de front-end. Monto nele telas que se atualizam sozinhas conforme os dados mudam, consumindo as APIs que eu mesmo construo.',
+      parts: [
+        ['i-component', 'Componentização', 'Quebro as telas em componentes reaproveitáveis, o que deixa montar páginas novas bem mais rápido.'],
+        ['i-compose', 'Composition API', 'Escrevo os componentes com <script setup>, usando ref e computed para o estado de cada tela.'],
+        ['i-route', 'Vue Router', 'Organizo a navegação entre páginas e bloqueio as que exigem login, sem recarregar o site.'],
+      ],
+    },
+    'HTML e CSS': { text: 'Monto as páginas do zero, com HTML semântico e CSS próprio, incluindo animações e desenhos em SVG. Este portfólio foi feito assim.' },
+    'Flexbox e Grid': { text: 'Uso para montar layouts que se ajustam a qualquer tela. A stack em funil que você está vendo é um grid recalculado a cada largura.' },
+    'Mobile-first': { text: 'Começo pelo celular: testo em 375 × 667 e deixo os botões com pelo menos 44px de altura para o toque.' },
+    'Bootstrap': { text: 'Uso quando preciso montar telas rápido, aproveitando o grid e os componentes prontos.' },
+    'MySQL': { text: 'É o banco que mais uso: crio as tabelas, escrevo as consultas e entrego sempre com o dump junto.' },
+    'SQLite': { text: 'Uso em projetos Laravel menores, porque o banco fica num único arquivo e roda sem instalar servidor.' },
+    'Modelagem relacional': { text: 'Planejo as tabelas e suas ligações antes de codar, mantendo o mesmo tipo de dado, como decimal(10,2), do banco até a validação.' },
+    'Consultas de agregação': { text: 'Somo, conto e agrupo registros com SUM, COUNT e GROUP BY para gerar totais e relatórios.' },
+    'Transações': { text: 'Agrupo gravações que dependem umas das outras, como uma reserva e o bloqueio do horário: ou tudo é salvo, ou nada.' },
+    'Dumps e seeds': { text: 'Entrego os projetos com o dump do banco ou com seeders, para qualquer pessoa recriar tudo igual.' },
+    'Hash com Bcrypt ou Argon2': { text: 'Guardo as senhas sempre com hash, em Bcrypt ou Argon2, nunca em texto puro.' },
+    'Token Bearer': { text: 'Faço o login por token com o Sanctum: depois de entrar, cada pedido leva o token no cabeçalho.' },
+    'Rate limit': { text: 'Limito tentativas repetidas, como no login, e devolvo HTTP 429 para quem insiste demais.' },
+    'Consultas preparadas': { text: 'Separo os dados do usuário do SQL para impedir injeção. No Laravel, o Eloquent já faz isso por mim.' },
+    'Middleware de auditoria': { text: 'Registro as ações feitas no sistema, para saber quem fez o quê e quando.' },
+    'Linux com Apache': { text: 'Publico os projetos em servidor Linux com Apache, conferindo cada caminho de subpasta antes de entregar.' },
+    'Docker Containers': { text: 'Rodo os projetos em containers, para o ambiente ser o mesmo na minha máquina e na entrega.' },
+    'Firefox Developer Edition': { text: 'É onde testo e depuro as telas antes de entregar, com as ferramentas de desenvolvedor sempre abertas.' },
+    'PhpStorm': { text: 'É onde escrevo meus back-ends em Laravel e PHP.' },
+    'WebStorm': { text: 'É onde escrevo meus front-ends em Vue e JavaScript.' },
+    'MySQL Workbench': { text: 'Uso para modelar o banco em diagrama, testar consultas e gerar os dumps.' },
+  };
+
+  const icon = (id) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', `#${id}`);
+    svg.append(use);
+    return svg;
   };
 
   const dialog = $('#tech');
@@ -176,13 +214,20 @@ function el(tag, props = {}, ...children) {
   document.querySelectorAll('.layer li').forEach((tile) => {
     // O hífen opcional (U+00AD) só serve para a quebra de linha e não entra no nome.
     const name = tile.querySelector('span').textContent.replaceAll('­', '');
-    const button = el('button', { type: 'button', ariaLabel: `${name}: ver mais`, ariaHasPopup: 'dialog' });
+    const { text, parts = [] } = details[name];
+    const more = parts.length ? `, com mais ${parts.length} ferramentas dentro` : '';
+    const button = el('button', { type: 'button', ariaLabel: `${name}: ver o que faço${more}`, ariaHasPopup: 'dialog' });
     button.addEventListener('click', () => {
       $('#tech-icon').replaceChildren(tile.querySelector('img, svg').cloneNode(true));
       $('#tech-name').textContent = name;
-      $('#tech-text').textContent = details[name];
+      $('#tech-text').textContent = text;
+      $('#tech-parts').replaceChildren(...parts.map(([id, partName, partText]) => el('li', {},
+        icon(id),
+        el('div', {}, el('strong', { textContent: partName }), el('span', { textContent: partText })))));
       dialog.showModal();
     });
+    // A etiqueta avisa que o card esconde mais ferramentas, senão ninguém clicaria para descobrir.
+    if (parts.length) tile.append(el('span', { className: 'more', textContent: `+${parts.length}`, ariaHidden: 'true' }));
     tile.append(button);
   });
 })();
@@ -217,25 +262,37 @@ function buildFunnels() {
 addEventListener('resize', buildFunnels);
 buildFunnels();
 
-/* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo */
+/* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo.
+   text diz o que é e por que existe, role diz a minha parte e tags lista a stack. */
 (() => {
   const projects = [
     { title: 'SPSkills, Tecnologias Web', featured: true, image: 'img/logo-spskills.webp', alt: 'Logo do São Paulo Skills', logo: true,
       url: 'https://github.com/Z4nettx/SENAI-SPSkills-2026',
-      text: 'Treinamento, seletivas e etapa estadual: módulos de 3 horas, tarefas de velocidade e desenvolvimento sem internet.' },
+      text: 'Toda a minha trajetória na ocupação 17 em um só lugar: um workshop, a seletiva para o estadual, mais três workshops e a etapa estadual, além de 24 projetos de treino. Vão de layouts em CSS e SVG a APIs REST, MVC em PHP e lojas em Vue, sempre cronometrados e sem internet.',
+      role: 'Competidor, autor de todas as entregas',
+      tags: ['Laravel', 'PHP', 'Vue', 'JavaScript', 'MySQL'] },
     { title: 'Calmind', image: 'img/logo-calmind.png', alt: 'Logo do Calmind', logo: true,
       url: 'https://github.com/rbrecci/Calmind',
-      text: 'TCC em equipe no SENAI, com minha contribuição: aplicativo de saúde mental para o intervalo entre as sessões de terapia, com API Laravel e app em React Native.' },
+      site: 'https://rbrecci.github.io/Calmind/',
+      text: 'TCC sobre o intervalo entre as sessões de terapia, pensado a partir de entrevistas com psicólogas e uma paciente. O paciente registra relatos e humor, e o psicólogo acompanha tarefas, agenda e conversa pelo app.',
+      role: 'Back-end da API, numa equipe de 6',
+      tags: ['Laravel', 'MySQL', 'React Native', 'Expo'] },
     { title: 'Liveable', image: 'img/logo-liveable.png', alt: 'Logo da Liveable', logo: true, light: true,
       url: 'https://github.com/Z4nettx/liveable-app',
-      text: 'Plataforma de aluguel de imóveis feita em grupo de cinco pessoas, com API em Laravel e interface em Vue.' },
+      text: 'Plataforma de aluguel de imóveis para anunciar, buscar, reservar, favoritar e avaliar hospedagens. O front em Vue conversa com uma API REST em Laravel, com login protegido pelo Sanctum.',
+      role: 'Construção da API REST em Laravel, numa equipe de 5',
+      tags: ['Vue', 'TypeScript', 'Laravel', 'MySQL'] },
     { title: 'Diário Católico', art: 'rosary',
       url: 'https://github.com/Z4nettx/DiarioCatolico',
       site: 'https://diariocatolico.vercel.app',
-      text: 'Projeto pessoal que reúne os mistérios do terço do dia e o vídeo de oração correspondente, em HTML, CSS e JavaScript.' },
+      text: 'Nasceu da minha rotina de oração: abre direto nos mistérios do terço do dia e no vídeo de oração correspondente, escolhidos pelo dia da semana, sem precisar procurar.',
+      role: 'Projeto pessoal, do início ao fim',
+      tags: ['HTML', 'CSS', 'JavaScript'] },
     { title: 'Cervejaria Dogma', image: 'img/logo-dogma.png', alt: 'Logo da Cervejaria Dogma', logo: true,
       url: 'https://github.com/Z4nettx/SENAI-1DSA-CodingFuture',
-      text: 'Projeto de exemplo, feito apenas para aprendizagem escolar. Site de uma cervejaria artesanal, apresentada no projeto como premiada no RateBeer, com login, painel de administrador e CRUD em PHP e MySQL: cadastrar, listar, editar e excluir produtos e fornecedores.' },
+      text: 'Projeto escolar, feito só para aprendizagem: site de uma cervejaria artesanal com login, painel de administrador, CRUD de produtos e fornecedores e cadastro de usuários.',
+      role: 'Scrum Master e back-end em PHP e MySQL, numa equipe de 6',
+      tags: ['PHP', 'MySQL', 'CSS'] },
   ];
 
   // Desenhos em uma tela de 320 x 180; a classe fill preenche, o resto é só traço.
@@ -243,7 +300,7 @@ buildFunnels();
     rosary: '<circle cx="160" cy="74" r="44" stroke-dasharray="0.1 17.2" stroke-width="12"/><path d="M160 118v18M160 134v34M148 146h24"/>',
   };
 
-  $('#project-grid').append(...projects.map(({ title, text, url, site, image, alt, logo, light, art: key, featured }) => {
+  $('#project-grid').append(...projects.map(({ title, text, role, tags, url, site, image, alt, logo, light, art: key, featured }) => {
     const media = el('div', { className: ['media', logo && 'logo', light && 'light'].filter(Boolean).join(' ') });
     if (image) {
       media.append(el('img', { src: image, alt: alt ?? `Tela do projeto ${title}`, loading: 'lazy' }));
@@ -256,7 +313,10 @@ buildFunnels();
       el('div', { className: 'card-body' },
         el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: title })),
         el('p', { textContent: text }),
-        ...(site ? [el('a', { className: 'site', href: site, target: '_blank', rel: 'noopener', textContent: 'Ver site' })] : [])),
+        ...(role ? [el('p', { className: 'role' }, el('strong', { textContent: 'Meu papel: ' }), role)] : []),
+        ...(site ? [el('a', { className: 'site', href: site, target: '_blank', rel: 'noopener', textContent: 'Ver site' })] : []),
+        // Por último, para as etiquetas fecharem todos os cards na mesma altura.
+        el('ul', { className: 'tags', ariaLabel: 'Tecnologias' }, ...tags.map((tag) => el('li', { textContent: tag })))),
       tip);
     // O balão acompanha o ponteiro sem passar das bordas, que cortariam o texto.
     card.addEventListener('pointermove', (event) => {
@@ -268,6 +328,45 @@ buildFunnels();
     card.addEventListener('pointerleave', () => tip.removeAttribute('style'));
     return card;
   }));
+})();
+
+/* Entrada na rolagem: títulos, textos e cards surgem quando chegam na tela.
+   Roda depois dos cards de projeto, que são criados pelo bloco acima. */
+(() => {
+  // Sem JS ou com menos movimento, nada é escondido: o conteúdo aparece normal.
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const targets = document.querySelectorAll(
+    '.section h2, .section .lead, .layer h3, .layer li, .card, .timeline li, .learned h3, .learned li, .contact .email, .contact .actions',
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    // Os que entram juntos na tela aparecem em cascata, na ordem em que estão na página.
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+      entry.target.style.setProperty('--delay', `${Math.min(i, 10) * 60}ms`);
+      entry.target.classList.add('shown');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+  targets.forEach((target) => {
+    target.classList.add('reveal');
+    observer.observe(target);
+  });
+})();
+
+/* Barra de progresso da leitura, no rodapé do topo */
+(() => {
+  const bar = $('.progress');
+  let queued = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.scale = `${max > 0 ? scrollY / max : 0} 1`;
+    queued = false;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();
 
 /* Contato, aviso e seção ativa */
@@ -367,6 +466,15 @@ markSection();
     }
   });
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+  // O botão do topo deixa o atalho visível; no Mac a tecla é Command, não Ctrl.
+  const trigger = $('#open-palette');
+  if (/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform ?? navigator.platform)) {
+    trigger.querySelector('kbd').textContent = '⌘ K';
+    trigger.setAttribute('aria-keyshortcuts', 'Meta+K');
+  }
+  trigger.addEventListener('click', show);
+
   addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();

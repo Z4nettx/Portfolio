@@ -6,6 +6,18 @@
   <title>Eduardo Zanetti, desenvolvedor fullstack</title>
   <meta name="description" content="Portfólio de Eduardo Zanetti, desenvolvedor fullstack em PHP, Laravel, JavaScript, Vue e MySQL.">
   <meta name="theme-color" content="#14132b">
+  <link rel="canonical" href="https://z4nettx.github.io/Portfolio/">
+  <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp e afins): as URLs precisam ser absolutas -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://z4nettx.github.io/Portfolio/">
+  <meta property="og:title" content="Eduardo Zanetti, desenvolvedor fullstack">
+  <meta property="og:description" content="Projetos, stack e trajetória: PHP, Laravel, JavaScript, Vue e MySQL, com passagem pela São Paulo Skills em Tecnologias Web.">
+  <meta property="og:image" content="https://z4nettx.github.io/Portfolio/img/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Competidor programando no posto de prova da etapa estadual do São Paulo Skills">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffe784'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +35,8 @@
       <a href="#trajetoria">Trajetória</a>
       <a href="#contato">Contato</a>
     </nav>
+    <button type="button" class="shortcut" id="open-palette" aria-keyshortcuts="Control+K">Atalhos <kbd>Ctrl K</kbd></button>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="conteudo">
@@ -46,7 +60,6 @@
             <img class="active" src="img/prova-estadual.jpg" width="1600" height="720" alt="Competidor programando no posto de prova da etapa estadual do São Paulo Skills" style="object-position: 41% 50%">
             <img src="img/prova-codigo.jpg" width="1600" height="720" alt="Competidor de costas, programando em dois monitores no posto de prova" style="object-position: 60% 50%">
             <img src="img/prova-concentracao.jpg" width="1600" height="720" alt="Competidor concentrado, de fone, diante do monitor" style="object-position: 52% 50%">
-            <img src="img/equipe-estadual.jpg" width="1600" height="1200" alt="Encerramento da etapa estadual: foto em grupo de Tecnologias Web" style="object-position: 50% 50%">
           </div>
           <div class="dots"></div>
         </figure>
@@ -72,11 +85,6 @@
           <ul>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" width="40" height="40" alt="" loading="lazy"><span>Laravel</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" width="40" height="40" alt="" loading="lazy"><span>PHP</span></li>
-            <li><svg aria-hidden="true"><use href="#i-orm"/></svg><span>Eloquent ORM</span></li>
-            <li><svg aria-hidden="true"><use href="#i-migration"/></svg><span>Migrations e Seeds</span></li>
-            <li><svg aria-hidden="true"><use href="#i-form"/></svg><span>Form Requests</span></li>
-            <li><svg aria-hidden="true"><use href="#i-api"/></svg><span>API Resources</span></li>
-            <li><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Middlewares</span></li>
             <li><svg aria-hidden="true"><use href="#i-mvc"/></svg><span>PDO e MVC sem framework</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" width="40" height="40" alt="" loading="lazy"><span>Node.js</span></li>
             <li><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" width="40" height="40" alt="" loading="lazy"><span>Express</span></li>
@@ -89,10 +97,6 @@
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/axios/axios-plain.svg" width="40" height="40" alt="" loading="lazy"><span>Fetch e Axios</span></li>
             <li><svg aria-hidden="true"><use href="#i-async"/></svg><span>async/await</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" width="40" height="40" alt="" loading="lazy"><span>Vue</span></li>
-            <li><svg aria-hidden="true"><use href="#i-component"/></svg><span>Componen&shy;tização</span></li>
-            <li><svg aria-hidden="true"><use href="#i-compose"/></svg><span>Composition API</span></li>
-            <li><svg aria-hidden="true"><use href="#i-route"/></svg><span>Vue Router</span></li>
-            <li><svg aria-hidden="true"><use href="#i-store"/></svg><span>Pinia</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" width="40" height="40" alt="" loading="lazy"><span>HTML e CSS</span></li>
             <li><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Flexbox e Grid</span></li>
             <li><svg aria-hidden="true"><use href="#i-mobile"/></svg><span>Mobile-first</span></li>
@@ -128,7 +132,7 @@
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firefox/firefox-original.svg" width="40" height="40" alt="" loading="lazy"><span>Firefox Developer Edition</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/phpstorm/phpstorm-original.svg" width="40" height="40" alt="" loading="lazy"><span>PhpStorm</span></li>
             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/webstorm/webstorm-original.svg" width="40" height="40" alt="" loading="lazy"><span>WebStorm</span></li>
-            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="40" height="40" alt="" loading="lazy"><span>MySQL Workbench</span></li>
+            <li><svg aria-hidden="true"><use href="#i-workbench"/></svg><span>MySQL Workbench</span></li>
           </ul>
         </div>
       </div>
@@ -145,19 +149,19 @@
       <div class="columns">
         <ol class="timeline">
           <li>
-            <span class="when">2025.2</span>
+            <span class="when">Junho a outubro de 2025</span>
+            <h3>Programação em Banco de Dados</h3>
+            <p>Curso de 120 horas com certificado do SENAI São Paulo.</p>
+          </li>
+          <li>
+            <span class="when">Agosto de 2025</span>
             <h3>Aluno Diamante</h3>
             <p>100% de rendimento e presença no SENAI São Paulo.</p>
           </li>
           <li>
-            <span class="when">Certificação</span>
-            <h3>Programação em Banco de Dados</h3>
-            <p>Certificado do SENAI São Paulo.</p>
-          </li>
-          <li>
             <span class="when">Novembro de 2026</span>
             <h3>SPSkills, Tecnologias Web</h3>
-            <p>Treino de alta performance e provas cronometradas na ocupação 17, com participação na etapa estadual.</p>
+            <p>Na ocupação 17: um workshop, a seletiva para o estadual, mais três workshops e a etapa estadual, com treino de alta performance e provas cronometradas.</p>
             <figure class="team">
               <img src="img/equipe-estadual.jpg" width="1600" height="1200" loading="lazy" alt="Foto em grupo da ocupação 17, Tecnologias Web, na etapa estadual">
               <figcaption>Ocupação 17 na etapa estadual</figcaption>
@@ -190,16 +194,16 @@
             </ul>
           </div>
 
-        <section class="contact" id="contato" aria-labelledby="contato-titulo">
-          <h2 id="contato-titulo">Vamos conversar</h2>
-          <p class="lead">Procuro oportunidade para atuar como desenvolvedor, estruturando projetos junto com um time.</p>
-          <p class="email">eduardozanettiluis@gmail.com</p>
-          <div class="actions">
-            <button type="button" class="button primary" id="copy-email">Copiar e-mail</button>
-            <a class="button" href="https://github.com/Z4nettx" target="_blank" rel="noopener"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" width="20" height="20" alt="">Abrir GitHub</a>
-            <a class="button" href="https://www.linkedin.com/in/eduardozanettiluis" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" width="20" height="20" alt="">Abrir LinkedIn</a>
-          </div>
-        </section>
+          <section class="contact" id="contato" aria-labelledby="contato-titulo">
+            <h2 id="contato-titulo">Vamos conversar</h2>
+            <p class="lead">Procuro oportunidade para atuar como desenvolvedor, estruturando projetos junto com um time.</p>
+            <p class="email">eduardozanettiluis@gmail.com</p>
+            <div class="actions">
+              <button type="button" class="button primary" id="copy-email">Copiar e-mail</button>
+              <a class="button" href="https://github.com/Z4nettx" target="_blank" rel="noopener"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" width="20" height="20" alt="">Abrir GitHub</a>
+              <a class="button" href="https://www.linkedin.com/in/eduardozanettiluis" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" width="20" height="20" alt="">Abrir LinkedIn</a>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -220,6 +224,8 @@
       <div class="tech-icon" id="tech-icon"></div>
       <h3 id="tech-name"></h3>
       <p id="tech-text"></p>
+      <!-- Nos frameworks, lista as ferramentas usadas dentro deles -->
+      <ul class="tech-parts" id="tech-parts" aria-label="O que uso dentro dele"></ul>
     </div>
   </dialog>
 
@@ -234,7 +240,6 @@
     <symbol id="i-component" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM4 13h7v7H4zM13 13h7v7h-7zM17.500 2l4.500 5-4.500 5L13 7z"/></symbol>
     <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
     <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h8"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M5 9v11h14V9M3 9h18M9 20v-6h6v6"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M10 9v12"/></symbol>
     <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
     <symbol id="i-relation" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M10 6h7.500v9"/></symbol>
@@ -245,6 +250,7 @@
     <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.500 11.500 21 2m-5 5 3 3"/></symbol>
     <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-4.500"/></symbol>
+    <symbol id="i-workbench" viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="7" rx="1"/><rect x="14" y="14" width="8" height="7" rx="1"/><path d="M2 6.500h8M14 17.500h8M10 6.500h3a2 2 0 0 1 2 2V14"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
 
