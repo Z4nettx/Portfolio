@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
   background-color: var(--night);
@@ -41,7 +41,7 @@ a { color: inherit; }
   background: color-mix(in srgb, var(--night) 85%, transparent);
   backdrop-filter: blur(12px);
 }
-nav { display: flex; justify-content: center; gap: clamp(4px, 3vw, 32px); }
+nav { position: relative; display: flex; justify-content: center; gap: clamp(4px, 1.5vw, 20px); }
 /* Só aparece com mouse e tela larga: no toque não há Ctrl, e no estreito ele cobriria o menu */
 .shortcut { display: none; }
 @media (hover: hover) and (min-width: 1100px) {
@@ -66,21 +66,43 @@ nav { display: flex; justify-content: center; gap: clamp(4px, 3vw, 32px); }
   .shortcut:hover { color: var(--text); border-color: var(--accent); }
   .shortcut kbd { padding: 3px 8px; border-radius: 999px; background: var(--panel); color: var(--text); font: 600 .8rem var(--body); }
 }
-nav a { position: relative; padding: 10px 8px; text-decoration: none; color: var(--muted); font-weight: 500; transition: color .2s; }
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 2px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform .25s ease;
+nav a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  transition: color .2s;
 }
+nav a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s, transform .25s; }
 nav a:hover, nav a:focus-visible, nav a[aria-current="true"] { color: var(--text); }
-nav a:hover::after, nav a:focus-visible::after, nav a[aria-current="true"]::after { transform: scaleX(1); }
+nav a:hover svg { transform: translateY(-1px); }
+nav a[aria-current="true"] svg { stroke: var(--accent); }
+/* Fundo de vidro do link ativo: um só elemento que desliza entre os links.
+   Dentro da barra, que já tem blur, o blur dele desfoca o fundo da própria barra;
+   o efeito de vidro vem também do fundo translúcido, da borda e do brilho de cima. */
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 1px solid rgb(255 231 132 / .35);
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / .12), rgb(255 255 255 / .04));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 8px 24px rgb(0 0 0 / .3);
+  backdrop-filter: blur(14px) saturate(150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate .4s cubic-bezier(.3, 1.2, .5, 1), width .4s cubic-bezier(.3, 1.2, .5, 1), opacity .2s;
+}
+.nav-pill.on { opacity: 1; }
 
 .hero {
   min-height: calc(100svh - 64px);
@@ -271,8 +293,12 @@ h3:first-child { margin-top: 0; }
 .layer li:focus-within { border-color: var(--accent); }
 /* Etiqueta "+N" dos frameworks: há mais ferramentas dentro do modal */
 .layer li .more { position: absolute; top: 8px; right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--night); font: 600 .75rem/1.5 var(--display); }
+/* Telas grandes: cards, ícones e textos crescem com a largura, para o funil ocupar a tela sem sobrar vazio */
 @media (min-width: 1100px) {
-  .layer ul { --tile: clamp(164px, 11vw, 200px); }
+  .layer ul { --tile: clamp(164px, 13.5vw, 270px); }
+  .layer h3 { font-size: clamp(1.2rem, .6rem + .7vw, 1.6rem); }
+  .layer li { gap: 12px; min-height: clamp(112px, 7.5vw, 150px); padding: 18px 14px; font-size: clamp(.95rem, .45rem + .55vw, 1.15rem); }
+  .layer li img, .layer li svg { width: clamp(40px, 2.6vw, 54px); height: clamp(40px, 2.6vw, 54px); }
 }
 @media (hover: hover) {
   .layer li::after {
@@ -388,14 +414,17 @@ h3:first-child { margin-top: 0; }
 .reveal:not(.shown) { opacity: 0; }
 .reveal.shown { animation: rise .7s cubic-bezier(.2, .7, .2, 1) var(--delay, 0ms) backwards; }
 h2.reveal.shown { animation-name: unveil; animation-duration: .8s; }
-.card.reveal.shown, .layer li.reveal.shown { animation-name: pop; }
-.timeline li.reveal.shown, .learned li.reveal.shown { animation-name: slide; }
+.card.reveal.shown, .layer li.reveal.shown { animation-name: pop-in; }
+/* Textos: fade com um leve desfoque que se dissolve, mais suave que o movimento dos blocos */
+.fade-text.reveal.shown { animation-name: fade-in; animation-duration: .9s; animation-timing-function: ease-out; }
 @keyframes rise { from { opacity: 0; translate: 0 28px; } }
 @keyframes unveil { from { opacity: 0; translate: 0 .4em; clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
-@keyframes pop { from { opacity: 0; translate: 0 32px; scale: .94; } }
-@keyframes slide { from { opacity: 0; translate: -28px 0; } }
+@keyframes pop-in { from { opacity: 0; translate: 0 32px; scale: .94; } }
+@keyframes fade-in { from { opacity: 0; translate: 0 12px; filter: blur(6px); } }
+@keyframes fade-plain { from { opacity: 0; } }
 
-/* Menos movimento: o conteúdo continua igual, só sem animação e sem rolagem suave */
+/* Menos movimento: o conteúdo continua igual, sem deslocamento e sem rolagem suave.
+   A entrada vira só um fade de opacidade, que não é movimento e não incomoda. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -403,6 +432,7 @@ h2.reveal.shown { animation-name: unveil; animation-duration: .8s; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  .reveal.shown { animation-name: fade-plain !important; animation-duration: .6s !important; }
 }
 
 @media (max-width: 960px) {
@@ -414,6 +444,12 @@ h2.reveal.shown { animation-name: unveil; animation-duration: .8s; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Telas médias e pequenas: ícone em cima do nome, para os links com ícone caberem na barra */
+@media (max-width: 860px) {
+  nav a { flex-direction: column; gap: 3px; min-height: 52px; padding: 6px 12px; border-radius: 14px; font-size: .8rem; line-height: 1.2; }
+  .nav-pill { border-radius: 14px; }
+}
+
 @media (max-width: 640px) {
   .layer { gap: 12px; }
   .layer ul { gap: 5px; }
@@ -422,7 +458,7 @@ h2.reveal.shown { animation-name: unveil; animation-duration: .8s; }
   .layer li .more { top: 4px; right: 4px; padding: 0 5px; font-size: .6rem; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card.featured { grid-column: auto; }
-  nav { gap: 0; }
-  nav a { padding: 10px 5px; font-size: .9rem; }
-  nav a::after { left: 5px; right: 5px; }
+  /* Os cinco links dividem a largura por igual, com o ícone em cima do nome */
+  nav { gap: 2px; }
+  nav a { flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: .72rem; }
 }

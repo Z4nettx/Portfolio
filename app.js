@@ -333,12 +333,18 @@ buildFunnels();
 /* Entrada na rolagem: títulos, textos e cards surgem quando chegam na tela.
    Roda depois dos cards de projeto, que são criados pelo bloco acima. */
 (() => {
-  // Sem JS ou com menos movimento, nada é escondido: o conteúdo aparece normal.
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  // Sem JS, nada é escondido. Com menos movimento pedido, o CSS troca tudo por um fade só de opacidade.
+  if (!('IntersectionObserver' in window)) return;
 
-  const targets = document.querySelectorAll(
-    '.section h2, .section .lead, .layer h3, .layer li, .card, .timeline li, .learned h3, .learned li, .contact .email, .contact .actions',
-  );
+  // Blocos surgem com movimento; textos surgem com fade, cada linha por si, em cascata.
+  const blocks = '.section h2, .layer li, .card, .team';
+  const texts = [
+    '.hero-text p', '.hero-text .actions', '.section .lead', '.layer h3', '.card-body > *',
+    '.timeline .when', '.timeline h3', '.timeline p', '.learned h3', '.learned li',
+    '.contact .email', '.contact .actions',
+  ].join(', ');
+  document.querySelectorAll(texts).forEach((text) => text.classList.add('fade-text'));
+  const targets = document.querySelectorAll(`${blocks}, ${texts}`);
 
   const observer = new IntersectionObserver((entries) => {
     // Os que entram juntos na tela aparecem em cascata, na ordem em que estão na página.
@@ -396,10 +402,23 @@ function markSection() {
     return box.top <= middle && box.bottom > middle;
   }).pop();
   navLinks.forEach((link) => link.setAttribute('aria-current', link.hash === `#${current?.id}`));
+  movePill(navLinks.find((link) => link.hash === `#${current?.id}`));
+}
+
+// O fundo de vidro copia a posição e o tamanho do link ativo, e o CSS anima a troca.
+const pill = $('.nav-pill');
+function movePill(link) {
+  pill.classList.toggle('on', Boolean(link));
+  if (!link) return;
+  pill.style.translate = `${link.offsetLeft}px ${link.offsetTop}px`;
+  pill.style.width = `${link.offsetWidth}px`;
+  pill.style.height = `${link.offsetHeight}px`;
 }
 addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
+// A fonte da web muda a largura dos links quando termina de carregar.
+document.fonts.ready.then(markSection);
 
 /* Atalhos pelo teclado (Ctrl K) */
 (() => {
