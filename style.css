@@ -139,6 +139,9 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 .project .role strong { font-weight: 500; color: var(--text); }
 .project .links { display: flex; gap: 20px; margin-top: 12px; font-size: .95rem; }
 .project .links a { color: var(--accent); text-underline-offset: 4px; }
+.project .shot { margin-top: 24px; max-width: 640px; }
+.project .shot img { border-radius: 4px; }
+.project .shot figcaption { margin-top: 8px; font-size: .85rem; color: var(--faint); }
 .project .tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; font-size: .9rem; color: var(--faint); }
 
 /* Stack em duas frases */

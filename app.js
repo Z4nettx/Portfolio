@@ -13,7 +13,8 @@ function el(tag, props = {}, ...children) {
 }
 
 /* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo.
-   text diz o que é e por que existe, role diz a minha parte e tags lista a stack. */
+   text diz o que é e por que existe, role diz a minha parte e tags lista a stack.
+   photo (opcional) mostra uma foto do projeto abaixo do texto, com photoAlt e caption. */
 (() => {
   const projects = [
     { title: 'SPSkills, Tecnologias Web', image: 'img/logo-spskills.webp', alt: 'Logo do São Paulo Skills',
@@ -26,6 +27,9 @@ function el(tag, props = {}, ...children) {
       site: 'https://rbrecci.github.io/Calmind/',
       text: 'TCC sobre o intervalo entre as sessões de terapia, pensado a partir de entrevistas com psicólogas e uma paciente. O paciente registra relatos e humor, e o psicólogo acompanha tarefas, agenda e conversa pelo app.',
       role: 'Back-end da API, numa equipe de 6',
+      photo: 'img/calmind-apresentacao.jpg',
+      photoAlt: 'Eduardo apresentando a arquitetura do Calmind: app em React Native, API em Laravel e banco MySQL',
+      caption: 'Apresentando a arquitetura do Calmind',
       tags: ['Laravel', 'MySQL', 'React Native', 'Expo'] },
     { title: 'Liveable', image: 'img/logo-liveable.png', alt: 'Logo da Liveable', light: true,
       url: 'https://github.com/Z4nettx/liveable-app',
@@ -50,7 +54,7 @@ function el(tag, props = {}, ...children) {
     rosary: '<circle cx="150" cy="82" r="48" stroke-dasharray="0.1 18" stroke-width="12"/><path d="M150 130v18M150 146v40M136 160h28"/>',
   };
 
-  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key }) => {
+  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key, photo, photoAlt, caption }) => {
     const media = el('div', { className: light ? 'media light' : 'media' });
     if (image) {
       media.append(el('img', { src: image, alt: alt ?? `Tela do projeto ${title}`, loading: 'lazy' }));
@@ -66,7 +70,10 @@ function el(tag, props = {}, ...children) {
         el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: title })),
         el('p', { textContent: text }),
         ...(role ? [el('p', { className: 'role' }, el('strong', { textContent: 'Meu papel: ' }), role)] : []),
-        links),
+        links,
+        ...(photo ? [el('figure', { className: 'shot' },
+          el('img', { src: photo, alt: photoAlt, loading: 'lazy', width: 1200, height: 847 }),
+          el('figcaption', { textContent: caption }))] : [])),
       el('ul', { className: 'tags', ariaLabel: 'Tecnologias' }, ...tags.map((tag) => el('li', { textContent: tag }))));
   }));
 })();
