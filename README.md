@@ -10,16 +10,16 @@ HTML, CSS e JavaScript puros, sem framework e sem etapa de build. São três arq
 
 | Arquivo | O que faz |
 | --- | --- |
-| `index.html` | Estrutura, textos fixos, ícones da stack (sprite SVG) e tags de prévia para redes sociais |
-| `style.css` | Tema escuro, layout responsivo mobile-first e animações |
-| `app.js` | Nome interativo, parallax, carrossel, stack em funil, cards de projeto, contato e atalhos |
+| `index.html` | Estrutura, textos fixos, stack e tags de prévia para redes sociais |
+| `style.css` | Tema escuro editorial, layout responsivo e animações de entrada |
+| `app.js` | Abertura animada, lista de projetos, entrada na rolagem, contato e atalhos |
 
 Destaques:
 
+- **Abertura com "Hello, I'm Eduardo"**: as palavras sobem uma a uma ao carregar, e cada seção surge quando chega na tela (`IntersectionObserver`).
+- **Visual editorial**: tipografia grande em Inter Tight, fundo quase preto, amarelo só nos detalhes e um rótulo fixo à esquerda de cada seção.
 - **Paleta de atalhos** com `Ctrl K` (ou `⌘ K` no Mac) para navegar pelas seções e copiar o e-mail.
-- **Efeitos na rolagem:** títulos, textos e cards entram em cascata quando chegam na tela (`IntersectionObserver`), e uma barra no topo mostra o progresso da leitura.
-- **Stack em funil:** cada linha tem menos cards que a de cima, recalculada conforme a largura da tela.
-- **Acessibilidade:** link para pular ao conteúdo, foco visível, alvos de toque de 44px, botão para pausar o carrossel e respeito ao `prefers-reduced-motion`.
+- **Acessibilidade:** link para pular ao conteúdo, foco visível, alvos de toque de 44px e respeito ao `prefers-reduced-motion`. Sem JavaScript, todo o conteúdo aparece normalmente.
 
 ## Rodar localmente
 
@@ -34,8 +34,8 @@ E abrir `http://localhost:8000`.
 ## Como atualizar
 
 - **Projetos:** edite a lista `projects` em `app.js`. Cada projeto tem `text` (o que é e por que existe), `role` (opcional, a minha parte) e `tags` (a stack). Para usar uma captura de tela, preencha `image` com o caminho do arquivo.
-- **Explicações da stack:** edite o objeto `details` em `app.js`. A chave precisa ser igual ao nome que aparece no card. Nos frameworks, `parts` lista as ferramentas usadas dentro deles, com o id do ícone no sprite, e o card ganha a etiqueta "+N" sozinho.
-- **Fotos do carrossel:** acrescente uma tag `img` dentro de `.slides` em `index.html`.
+- **Stack:** edite as duas frases de Linguagens e Ferramentas na seção `#stack` do `index.html`.
+- **Foto de retrato:** troque `img/retrato.jpg`, de preferência em 4:5 e com pelo menos 800px de largura.
 - **Prévia nas redes sociais:** a imagem é `img/og-preview.jpg`, em 1200 × 630.
 
 ## Publicação
