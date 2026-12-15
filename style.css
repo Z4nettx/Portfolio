@@ -35,7 +35,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Topo */
 .topbar {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   top: 0;
   z-index: 10;
   display: flex;
@@ -65,12 +67,14 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
   .shortcut:hover { color: var(--text); border-color: var(--faint); }
   .shortcut kbd { font: 500 .8rem var(--font); }
 }
+.js .topbar:not(.on):not(:focus-within) { translate: 0 -100%; visibility: hidden; transition: translate .5s var(--ease), visibility 0s .5s; }
+.js .topbar { transition: translate .6s var(--ease); }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform-origin: left; scale: 0 1; }
 
 /* Abertura: só o título, no centro da tela */
 .hero {
   position: relative;
-  min-height: calc(100svh - 72px);
+  min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
@@ -78,11 +82,12 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
-.hello { width: 100%; line-height: .86; }
-.hello .line { display: block; overflow: hidden; padding-bottom: .04em; }
-.hello .first { font: italic 400 calc(var(--big, 25vw) * .34) / 1.1 "Playfair Display", Georgia, serif; color: var(--muted); }
-.hello .last { font: 900 var(--big, 25vw) / .9 "Archivo", var(--font); font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; }
-.hello .word { display: inline-block; }
+.hello { width: 100%; line-height: .86; will-change: transform, opacity; }
+.hello .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hello .first { overflow: visible; margin-bottom: .1em; font: italic 400 calc(var(--big, 25vw) * .5) / 1.05 "Playfair Display", Georgia, serif; color: var(--muted); }
+.hello .last { font: 900 var(--big, 25vw) / .9 "Archivo", var(--font); letter-spacing: .005em; text-transform: uppercase; -webkit-text-stroke: calc(var(--big, 25vw) * .012) currentcolor; }
+.hello .word { display: inline-block; white-space: nowrap; }
+.hello .letter { display: inline-block; transform-origin: 0 100%; }
 .dot { color: var(--accent); }
 .scroll-hint { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .9rem; color: var(--faint); text-decoration: none; white-space: nowrap; transition: color .2s; }
 .scroll-hint:hover { color: var(--text); }
@@ -221,15 +226,21 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 .toast.show { opacity: 1; translate: -50% 0; }
 
 /* Entrada na rolagem. Sem JS, nada fica escondido: a classe .js vem do script. */
-.js .hello .word { translate: 0 105%; transition: translate 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
-.js .hello.shown .word { translate: 0 0; }
+/* Título: o Eduardo surge desfocando e fechando o espaçamento; o Zanetti sobe letra a letra, girando para o lugar */
+.js .hello .first .word { opacity: 0; filter: blur(16px); letter-spacing: .3em; translate: 0 .35em; transition: opacity 1.4s var(--ease) .1s, filter 1.4s var(--ease) .1s, letter-spacing 1.8s var(--ease) .1s, translate 1.4s var(--ease) .1s; }
+.js .hello.shown .first .word { opacity: 1; filter: blur(0); letter-spacing: 0; translate: 0 0; }
+.js .hello .letter { translate: 0 115%; rotate: 9deg; transition: translate 1.2s var(--ease), rotate 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 75ms + 500ms); }
+.js .hello.shown .letter { translate: 0 0; rotate: 0deg; }
+.js .scroll-hint { animation: hint-in 1s ease 1.9s backwards; }
+@keyframes hint-in { from { opacity: 0; } }
 .js .reveal { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: var(--delay, 0ms); }
 .js .reveal.shown { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-hint svg { animation: none; }
-  .js .hello .word, .js .reveal { translate: none; transition: opacity .4s; }
+  .scroll-hint svg, .js .scroll-hint { animation: none; }
+  .js .hello .first .word, .js .hello .letter, .js .reveal { translate: none; rotate: none; filter: none; letter-spacing: 0; transition: opacity .4s; }
+  .js .hello { transform: none !important; }
 }
 
 /* Telas médias e celular */
@@ -241,7 +252,6 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
   .topbar { flex-wrap: wrap; row-gap: 0; padding-block: 8px; }
   nav { width: 100%; justify-content: space-between; }
   nav a { font-size: .9rem; }
-  .hero { min-height: calc(100svh - 104px); }
   .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .learned { padding: 20px; }
 }

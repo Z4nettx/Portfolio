@@ -93,23 +93,49 @@ function chip(name) {
   }));
 })();
 
-/* Abertura: as palavras do "Hello, I'm Eduardo" sobem uma a uma ao carregar */
+/* Abertura: o Eduardo surge desfocando e o Zanetti sobe letra a letra. O header só aparece depois de rolar. */
 (() => {
   const hello = $('.hello');
-  hello.querySelectorAll('.word').forEach((word, i) => word.style.setProperty('--i', i));
+  const hero = $('.hero');
+  const topbar = $('.topbar');
+  const hint = $('.scroll-hint');
+
+  // Cada letra do Zanetti vira um span, para subir em cascata.
+  const last = $('.hello .last .word');
+  const letters = [...last.textContent].map((char) => el('span', { className: 'letter', textContent: char }));
+  letters.forEach((letter, i) => letter.style.setProperty('--i', i));
+  last.replaceChildren(...letters);
 
   // O "Zanetti" ocupa quase toda a largura, sem passar da altura da tela; o "Eduardo" segue em proporção.
-  const last = $('.hello .last .word');
   function fit() {
     hello.style.setProperty('--big', '100px');
-    const size = Math.min((100 * hello.clientWidth * 0.98) / last.offsetWidth, innerHeight * 0.45);
+    const size = Math.min((100 * hello.clientWidth * 0.98) / last.offsetWidth, innerHeight * 0.4);
     hello.style.setProperty('--big', `${size}px`);
   }
   fit();
   document.fonts.ready.then(fit);
   addEventListener('resize', fit);
+
   // Dois quadros garantem que o estado escondido foi pintado antes de animar.
-  requestAnimationFrame(() => requestAnimationFrame(() => hello.classList.add('shown')));
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    hello.classList.add('shown');
+    hero.classList.add('shown');
+  }));
+  document.fonts.ready.then(start);
+
+  // Ao rolar: o header desce do topo e o título vai se apagando e encolhendo.
+  let queued = false;
+  function onScroll() {
+    queued = false;
+    topbar.classList.toggle('on', scrollY > 40);
+    if (reduceMotion.matches) return;
+    const p = Math.min(scrollY / (innerHeight * 0.7), 1);
+    hello.style.transform = `translateY(${p * -48}px) scale(${1 - p * 0.05})`;
+    hello.style.opacity = 1 - p;
+    hint.style.opacity = Math.max(0, 1 - p * 4);
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 })();
 
 /* Entrada na rolagem: cada seção vai surgindo conforme chega na tela */
