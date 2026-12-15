@@ -103,17 +103,16 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 .about-photo img { width: 100%; border-radius: 4px; }
 .about-photo figcaption { margin-top: 10px; font-size: .85rem; color: var(--faint); }
 
-/* Seções: um rótulo à esquerda e o conteúdo à direita */
+/* Seções: título em cima e o conteúdo embaixo */
 .section {
-  display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  gap: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
   padding: clamp(64px, 10vw, 120px) var(--gutter);
   border-bottom: 1px solid var(--line);
 }
-.label { align-self: start; position: sticky; top: 96px; }
-.label h2 { font-size: 1rem; font-weight: 500; color: var(--text); }
-.label p { margin-top: 6px; font-size: .95rem; color: var(--faint); max-width: 22ch; }
+.label h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; color: var(--text); }
+.label p { margin-top: 10px; font-size: 1.05rem; color: var(--faint); max-width: 48ch; }
 
 /* Projetos em cards numa grade */
 .projects { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
@@ -231,8 +230,7 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 
 /* Telas médias e celular */
 @media (max-width: 900px) {
-  .section, .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .label { position: static; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .learned ul { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
