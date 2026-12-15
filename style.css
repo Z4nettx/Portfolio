@@ -72,15 +72,16 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
   position: relative;
   min-height: calc(100svh - 72px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 48px 2vw 96px;
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
-.hello { width: 100%; font-weight: 600; letter-spacing: -.055em; line-height: .86; }
+.hello { width: 100%; line-height: .86; }
 .hello .line { display: block; overflow: hidden; padding-bottom: .04em; }
-.hello .first { font-size: calc(var(--big, 25vw) * .3); font-weight: 300; letter-spacing: -.03em; color: var(--muted); }
-.hello .last { font-size: var(--big, 25vw); }
+.hello .first { font: italic 400 calc(var(--big, 25vw) * .34) / 1.1 "Playfair Display", Georgia, serif; color: var(--muted); }
+.hello .last { font: 800 var(--big, 25vw) / .9 "Poppins", var(--font); letter-spacing: 0; text-transform: uppercase; }
 .hello .word { display: inline-block; }
 .dot { color: var(--accent); }
 .scroll-hint { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .9rem; color: var(--faint); text-decoration: none; white-space: nowrap; transition: color .2s; }
