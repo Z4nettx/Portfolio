@@ -17,7 +17,7 @@ function el(tag, props = {}, ...children) {
 const icons = {
   'PHP': 'php', 'JavaScript': 'javascript', 'TypeScript': 'typescript', 'SQL': 'sql', 'HTML': 'html5', 'CSS': 'css3',
   'Laravel': 'laravel', 'Vue': 'vuejs', 'Node.js': 'nodejs', 'Express': 'express', 'MySQL': 'mysql', 'Docker': 'docker',
-  'Linux': 'linux', 'React Native': 'react', 'Expo': 'expo',
+  'Linux': 'linux', 'Postman': 'postman', 'React Native': 'react', 'Expo': 'expo',
 };
 const inverted = ['express', 'linux'];
 const lightened = ['mysql'];
