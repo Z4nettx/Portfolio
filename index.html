@@ -30,6 +30,7 @@
   <header class="topbar">
     <a class="brand" href="#inicio">Eduardo Zanetti</a>
     <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
       <a href="#stack">Stack</a>
       <a href="#trajetoria">Trajetória</a>
@@ -42,24 +43,26 @@
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hello">
       <h1 id="hello" class="hello">
-        <span class="line"><span class="word">Hello,</span> <span class="word">I'm</span></span>
-        <span class="line strong"><span class="word">Eduardo<span class="dot">.</span></span></span>
+        <span class="line first"><span class="word">Eduardo</span></span>
+        <span class="line last"><span class="word">Zanetti<span class="dot">.</span></span></span>
       </h1>
-      <figure class="portrait">
-        <img src="img/retrato.jpg" width="539" height="674" alt="Eduardo de braços cruzados, com a camisa do SENAI e do São Paulo Skills">
-      </figure>
-      <div class="hero-foot">
-        <p>Desenvolvedor fullstack em São Paulo, com PHP, Laravel, JavaScript, Vue e MySQL. Competi na São Paulo Skills em Tecnologias Web, entregando sistemas completos em provas cronometradas.</p>
-        <a class="scroll-hint" href="#projetos">Role para conhecer
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
-        </a>
-      </div>
+      <a class="scroll-hint" href="#sobre">Role para conhecer
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+      </a>
     </section>
 
-    <figure class="band">
-      <img src="img/prova-estadual.jpg" width="1600" height="720" loading="lazy" alt="Eduardo programando no posto de prova da etapa estadual do São Paulo Skills">
-      <figcaption>Etapa estadual do São Paulo Skills, novembro de 2026</figcaption>
-    </figure>
+    <section class="about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="about-text">
+        <h2 id="sobre-titulo">Sobre</h2>
+        <p class="intro">Sou desenvolvedor fullstack em São Paulo, com PHP, Laravel, JavaScript, Vue e MySQL.</p>
+        <p>Competi na São Paulo Skills em Tecnologias Web, entregando sistemas completos em provas cronometradas, sem internet. No TCC, construí a API do Calmind, um app que acompanha o paciente entre as sessões de terapia.</p>
+        <p>Agora busco um estágio para construir produtos junto com um time.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="img/calmind-apresentacao.jpg" width="1200" height="847" alt="Eduardo apresentando a arquitetura do Calmind: app em React Native, API em Laravel e banco MySQL">
+        <figcaption>Apresentando a arquitetura do Calmind</figcaption>
+      </figure>
+    </section>
 
     <section class="section" id="projetos" aria-labelledby="projetos-titulo">
       <header class="label">
@@ -77,11 +80,11 @@
       <div class="stack">
         <div>
           <h3>Linguagens</h3>
-          <p>PHP, JavaScript, TypeScript, SQL, HTML e CSS</p>
+          <ul class="chips"><li><img src="img/icons/php.svg" width="28" height="28" alt="">PHP</li><li><img src="img/icons/javascript.svg" width="28" height="28" alt="">JavaScript</li><li><img src="img/icons/typescript.svg" width="28" height="28" alt="">TypeScript</li><li><img src="img/icons/sql.svg" width="28" height="28" alt="">SQL</li><li><img src="img/icons/html5.svg" width="28" height="28" alt="">HTML</li><li><img src="img/icons/css3.svg" width="28" height="28" alt="">CSS</li></ul>
         </div>
         <div>
           <h3>Ferramentas</h3>
-          <p>Laravel, Vue, Node.js, Express, MySQL, Docker e Linux</p>
+          <ul class="chips"><li><img src="img/icons/laravel.svg" width="28" height="28" alt="">Laravel</li><li><img src="img/icons/vuejs.svg" width="28" height="28" alt="">Vue</li><li><img src="img/icons/nodejs.svg" width="28" height="28" alt="">Node.js</li><li><img class="invert" src="img/icons/express.svg" width="28" height="28" alt="">Express</li><li><img class="lighten" src="img/icons/mysql.svg" width="28" height="28" alt="">MySQL</li><li><img src="img/icons/docker.svg" width="28" height="28" alt="">Docker</li><li><img class="invert" src="img/icons/linux.svg" width="28" height="28" alt="">Linux</li></ul>
         </div>
       </div>
     </section>
@@ -91,68 +94,65 @@
         <h2 id="trajetoria-titulo">Trajetória</h2>
         <p>Do curso técnico à etapa estadual.</p>
       </header>
-      <div class="journey">
-        <ol class="timeline">
-          <li>
-            <span class="when">Próximos passos</span>
-            <div>
-              <h3>Ciência da Computação e estágio</h3>
-              <p>Graduação em Ciência da Computação e busca de estágio na área de tecnologia, sem parar de estudar outras linguagens, como Java, Python, Go e Rust.</p>
+      <ol class="timeline">
+        <li>
+          <span class="when">Próximos passos</span>
+          <div>
+            <h3>Ciência da Computação e estágio</h3>
+            <p>Graduação em Ciência da Computação e busca de estágio na área de tecnologia, sem parar de estudar outras linguagens, como Java, Python, Go e Rust.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Dezembro de 2026</span>
+          <div>
+            <h3>Técnico em Desenvolvimento de Sistemas</h3>
+            <p>Concluído no SENAI Abrahão Jacob Lafer, junto com o ensino médio no SESI CE 221.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Fev. 2025 a dez. 2026</span>
+          <div>
+            <h3>SPSkills, Tecnologias Web</h3>
+            <p>Na ocupação 17: um workshop, a seletiva para o estadual, mais três workshops e a etapa estadual, em novembro de 2026, com treino de alta performance e provas cronometradas.</p>
+            <figure class="team">
+              <img src="img/equipe-estadual.jpg" width="1600" height="1200" loading="lazy" alt="Foto em grupo da ocupação 17, Tecnologias Web, na etapa estadual">
+              <figcaption>Ocupação 17 na etapa estadual</figcaption>
+            </figure>
+            <div class="learned">
+              <h4>O que as Olimpíadas me ensinaram</h4>
+              <ul>
+                <li><strong>Entrega sob pressão.</strong> Módulos de 3 horas e tarefas de velocidade de 1h30 a 2h.</li>
+                <li><strong>Trabalho sem internet.</strong> Só com as ferramentas já instaladas, sem baixar pacote novo.</li>
+                <li><strong>Rotas sem erro.</strong> Caminhos e subpastas exatos no deploy, porque rota errada zera a prova.</li>
+                <li><strong>Segurança desde o começo.</strong> Senhas com hash e consultas preparadas.</li>
+                <li><strong>Validação dos dados.</strong> Formulários conferidos antes de qualquer informação chegar ao banco.</li>
+                <li><strong>Banco bem modelado.</strong> Relacionamentos claros e os mesmos tipos de dado do banco até a validação.</li>
+              </ul>
             </div>
-          </li>
-          <li>
-            <span class="when">Dezembro de 2026</span>
-            <div>
-              <h3>Técnico em Desenvolvimento de Sistemas</h3>
-              <p>Concluído no SENAI Abrahão Jacob Lafer, junto com o ensino médio no SESI CE 221.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Fev. 2025 a dez. 2026</span>
-            <div>
-              <h3>SPSkills, Tecnologias Web</h3>
-              <p>Na ocupação 17: um workshop, a seletiva para o estadual, mais três workshops e a etapa estadual, em novembro de 2026, com treino de alta performance e provas cronometradas.</p>
-              <figure class="team">
-                <img src="img/equipe-estadual.jpg" width="1600" height="1200" loading="lazy" alt="Foto em grupo da ocupação 17, Tecnologias Web, na etapa estadual">
-                <figcaption>Ocupação 17 na etapa estadual</figcaption>
-              </figure>
-            </div>
-          </li>
-          <li>
-            <span class="when">Agosto de 2026</span>
-            <div>
-              <h3>Aluno Bronze</h3>
-              <p>100% de rendimento e 98% de presença no SENAI São Paulo.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Agosto de 2025</span>
-            <div>
-              <h3>Aluno Diamante</h3>
-              <p>100% de rendimento e presença no SENAI São Paulo.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Jun. a out. 2025</span>
-            <div>
-              <h3>Programação em Banco de Dados</h3>
-              <p>Curso de 120 horas com certificado do SENAI São Paulo.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="learned">
-          <h3>O que as Olimpíadas me ensinaram</h3>
-          <ul>
-            <li><strong>Entrega sob pressão.</strong> Módulos de 3 horas e tarefas de velocidade de 1h30 a 2h.</li>
-            <li><strong>Trabalho sem internet.</strong> Só com as ferramentas já instaladas, sem baixar pacote novo.</li>
-            <li><strong>Rotas sem erro.</strong> Caminhos e subpastas exatos no deploy, porque rota errada zera a prova.</li>
-            <li><strong>Segurança desde o começo.</strong> Senhas com hash e consultas preparadas.</li>
-            <li><strong>Validação dos dados.</strong> Formulários conferidos antes de qualquer informação chegar ao banco.</li>
-            <li><strong>Banco bem modelado.</strong> Relacionamentos claros e os mesmos tipos de dado do banco até a validação.</li>
-          </ul>
-        </div>
-      </div>
+          </div>
+        </li>
+        <li>
+          <span class="when">Agosto de 2026</span>
+          <div>
+            <h3>Aluno Bronze</h3>
+            <p>100% de rendimento e 98% de presença no SENAI São Paulo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Agosto de 2025</span>
+          <div>
+            <h3>Aluno Diamante</h3>
+            <p>100% de rendimento e presença no SENAI São Paulo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Jun. a out. 2025</span>
+          <div>
+            <h3>Programação em Banco de Dados</h3>
+            <p>Curso de 120 horas com certificado do SENAI São Paulo.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="contact" id="contato" aria-labelledby="contato-titulo">

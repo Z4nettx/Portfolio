@@ -12,9 +12,30 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+/* Ícones das linguagens e ferramentas, em img/icons. A chave é o nome que aparece na tela;
+   invert clareia os ícones pretos e lighten os muito escuros, para o fundo escuro. */
+const icons = {
+  'PHP': 'php', 'JavaScript': 'javascript', 'TypeScript': 'typescript', 'SQL': 'sql', 'HTML': 'html5', 'CSS': 'css3',
+  'Laravel': 'laravel', 'Vue': 'vuejs', 'Node.js': 'nodejs', 'Express': 'express', 'MySQL': 'mysql', 'Docker': 'docker',
+  'Linux': 'linux', 'React Native': 'react', 'Expo': 'expo',
+};
+const inverted = ['express', 'linux'];
+const lightened = ['mysql'];
+function chip(name) {
+  const file = icons[name];
+  const item = el('li', {});
+  if (file) {
+    const img = el('img', { src: `img/icons/${file}.svg`, alt: '', width: 20, height: 20 });
+    if (inverted.includes(file)) img.className = 'invert';
+    if (lightened.includes(file)) img.className = 'lighten';
+    item.append(img);
+  }
+  item.append(name);
+  return item;
+}
+
 /* Projetos: para usar uma captura de tela, preencha image com o caminho do arquivo.
-   text diz o que é e por que existe, role diz a minha parte e tags lista a stack.
-   photo (opcional) mostra uma foto do projeto abaixo do texto, com photoAlt e caption. */
+   text diz o que é e por que existe, role diz a minha parte e tags lista a stack. */
 (() => {
   const projects = [
     { title: 'SPSkills, Tecnologias Web', image: 'img/logo-spskills.webp', alt: 'Logo do São Paulo Skills',
@@ -27,9 +48,6 @@ function el(tag, props = {}, ...children) {
       site: 'https://rbrecci.github.io/Calmind/',
       text: 'TCC sobre o intervalo entre as sessões de terapia, pensado a partir de entrevistas com psicólogas e uma paciente. O paciente registra relatos e humor, e o psicólogo acompanha tarefas, agenda e conversa pelo app.',
       role: 'Back-end da API, numa equipe de 6',
-      photo: 'img/calmind-apresentacao.jpg',
-      photoAlt: 'Eduardo apresentando a arquitetura do Calmind: app em React Native, API em Laravel e banco MySQL',
-      caption: 'Apresentando a arquitetura do Calmind',
       tags: ['Laravel', 'MySQL', 'React Native', 'Expo'] },
     { title: 'Liveable', image: 'img/logo-liveable.png', alt: 'Logo da Liveable', light: true,
       url: 'https://github.com/Z4nettx/liveable-app',
@@ -54,7 +72,7 @@ function el(tag, props = {}, ...children) {
     rosary: '<circle cx="150" cy="82" r="48" stroke-dasharray="0.1 18" stroke-width="12"/><path d="M150 130v18M150 146v40M136 160h28"/>',
   };
 
-  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key, photo, photoAlt, caption }) => {
+  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key }) => {
     const media = el('div', { className: light ? 'media light' : 'media' });
     if (image) {
       media.append(el('img', { src: image, alt: alt ?? `Tela do projeto ${title}`, loading: 'lazy' }));
@@ -64,17 +82,14 @@ function el(tag, props = {}, ...children) {
     const links = el('div', { className: 'links' },
       el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Código' }),
       ...(site ? [el('a', { href: site, target: '_blank', rel: 'noopener', textContent: 'Ver site' })] : []));
-    return el('li', { className: 'project' },
+    return el('li', { className: 'card' },
       media,
-      el('div', {},
+      el('div', { className: 'card-body' },
         el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: title })),
         el('p', { textContent: text }),
         ...(role ? [el('p', { className: 'role' }, el('strong', { textContent: 'Meu papel: ' }), role)] : []),
-        links,
-        ...(photo ? [el('figure', { className: 'shot' },
-          el('img', { src: photo, alt: photoAlt, loading: 'lazy', width: 1200, height: 847 }),
-          el('figcaption', { textContent: caption }))] : [])),
-      el('ul', { className: 'tags', ariaLabel: 'Tecnologias' }, ...tags.map((tag) => el('li', { textContent: tag }))));
+        el('ul', { className: 'chips small', ariaLabel: 'Tecnologias' }, ...tags.map(chip)),
+        links));
   }));
 })();
 
@@ -82,6 +97,17 @@ function el(tag, props = {}, ...children) {
 (() => {
   const hello = $('.hello');
   hello.querySelectorAll('.word').forEach((word, i) => word.style.setProperty('--i', i));
+
+  // O "Zanetti" ocupa quase toda a largura, sem passar da altura da tela; o "Eduardo" segue em proporção.
+  const last = $('.hello .last .word');
+  function fit() {
+    hello.style.setProperty('--big', '100px');
+    const size = Math.min((100 * hello.clientWidth * 0.98) / last.offsetWidth, innerHeight * 0.45);
+    hello.style.setProperty('--big', `${size}px`);
+  }
+  fit();
+  document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
   // Dois quadros garantem que o estado escondido foi pintado antes de animar.
   requestAnimationFrame(() => requestAnimationFrame(() => hello.classList.add('shown')));
 })();
@@ -89,15 +115,10 @@ function el(tag, props = {}, ...children) {
 /* Entrada na rolagem: cada seção vai surgindo conforme chega na tela */
 (() => {
   const targets = document.querySelectorAll([
-    '.portrait', '.hero-foot', '.label', '.project', '.stack > div',
-    '.timeline li', '.learned', '.contact > *',
+    '.about-text', '.about-photo', '.label', '.card', '.stack > div',
+    '.timeline > li', '.contact > *',
   ].join(', '));
-  const band = $('.band');
-
-  if (!('IntersectionObserver' in window)) {
-    band.classList.add('shown');
-    return;
-  }
+  if (!('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver((entries) => {
     // Os que entram juntos na tela aparecem em cascata, na ordem em que estão na página.
@@ -112,7 +133,6 @@ function el(tag, props = {}, ...children) {
     target.classList.add('reveal');
     observer.observe(target);
   });
-  observer.observe(band);
 })();
 
 /* Barra de progresso da leitura, na borda de baixo do topo */
@@ -169,6 +189,7 @@ markSection();
 
   const commands = [
     ['Ir para o início', go('inicio')],
+    ['Ir para o sobre', go('sobre')],
     ['Ir para os projetos', go('projetos')],
     ['Ir para a stack', go('stack')],
     ['Ir para a trajetória', go('trajetoria')],

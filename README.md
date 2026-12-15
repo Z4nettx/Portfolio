@@ -16,7 +16,8 @@ HTML, CSS e JavaScript puros, sem framework e sem etapa de build. São três arq
 
 Destaques:
 
-- **Abertura com "Hello, I'm Eduardo"**: as palavras sobem uma a uma ao carregar, e cada seção surge quando chega na tela (`IntersectionObserver`).
+- **Abertura com o nome**: "Eduardo Zanetti" no centro da tela, com o Zanetti ajustado para ocupar quase toda a largura. As palavras sobem ao carregar, e cada seção surge quando chega na tela (`IntersectionObserver`).
+- **Ícones das linguagens e ferramentas** em `img/icons`, tirados do [Devicon](https://devicon.dev), sem depender de CDN.
 - **Visual editorial**: tipografia grande em Inter Tight, fundo quase preto, amarelo só nos detalhes e um rótulo fixo à esquerda de cada seção.
 - **Paleta de atalhos** com `Ctrl K` (ou `⌘ K` no Mac) para navegar pelas seções e copiar o e-mail.
 - **Acessibilidade:** link para pular ao conteúdo, foco visível, alvos de toque de 44px e respeito ao `prefers-reduced-motion`. Sem JavaScript, todo o conteúdo aparece normalmente.
@@ -34,8 +35,8 @@ E abrir `http://localhost:8000`.
 ## Como atualizar
 
 - **Projetos:** edite a lista `projects` em `app.js`. Cada projeto tem `text` (o que é e por que existe), `role` (opcional, a minha parte) e `tags` (a stack). Para usar uma captura de tela, preencha `image` com o caminho do arquivo.
-- **Stack:** edite as duas frases de Linguagens e Ferramentas na seção `#stack` do `index.html`.
-- **Foto de retrato:** troque `img/retrato.jpg`, de preferência em 4:5 e com pelo menos 800px de largura.
+- **Stack:** edite as listas de Linguagens e Ferramentas na seção `#stack` do `index.html`. Para uma tecnologia nova, coloque o SVG em `img/icons` e registre o nome no objeto `icons` de `app.js`, que também mostra os ícones nos cards de projeto.
+- **Foto do Sobre:** troque `img/calmind-apresentacao.jpg`.
 - **Prévia nas redes sociais:** a imagem é `img/og-preview.jpg`, em 1200 × 630.
 
 ## Publicação
