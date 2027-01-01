@@ -61,12 +61,6 @@ nav a {
 }
 nav a:hover, nav a[aria-current="true"] { color: var(--text); }
 nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
-.shortcut { display: none; }
-@media (hover: hover) and (min-width: 900px) {
-  .shortcut { display: inline-flex; min-height: 36px; align-items: center; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
-  .shortcut:hover { color: var(--text); border-color: var(--faint); }
-  .shortcut kbd { font: 500 .8rem var(--font); }
-}
 .js .topbar:not(.on):not(:focus-within) { translate: 0 -100%; visibility: hidden; transition: translate .5s var(--ease), visibility 0s .5s; }
 .js .topbar { transition: translate .6s var(--ease); }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform-origin: left; scale: 0 1; }
@@ -213,14 +207,6 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 .button.primary:hover { background: #fff1b3; }
 
 .footer { display: flex; justify-content: center; text-align: center; padding: 28px var(--gutter); border-top: 1px solid var(--line); font-size: .9rem; color: var(--faint); }
-
-/* Paleta de atalhos */
-.palette { margin: 14vh auto auto; width: min(520px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); overflow: hidden; }
-.palette::backdrop { background: rgb(0 0 0 / .6); }
-.palette input { width: 100%; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: 400 1.05rem var(--font); outline: none; }
-.palette ul { list-style: none; max-height: 320px; overflow: auto; padding: 6px; }
-.palette li { padding: 12px 14px; border-radius: 8px; color: var(--muted); cursor: pointer; }
-.palette li[aria-selected="true"] { background: #232325; color: var(--text); }
 
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; translate: -50% 20px; padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--night); font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
 .toast.show { opacity: 1; translate: -50% 0; }

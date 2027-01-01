@@ -12,14 +12,13 @@ HTML, CSS e JavaScript puros, sem framework e sem etapa de build. São três arq
 | --- | --- |
 | `index.html` | Estrutura, textos fixos, stack e tags de prévia para redes sociais |
 | `style.css` | Tema escuro editorial, layout responsivo e animações de entrada |
-| `app.js` | Abertura animada, lista de projetos, entrada na rolagem, contato e atalhos |
+| `app.js` | Abertura animada, lista de projetos, entrada na rolagem e contato |
 
 Destaques:
 
 - **Abertura com o nome**: "Eduardo Zanetti" no centro da tela, com o Zanetti ajustado para ocupar quase toda a largura. As palavras sobem ao carregar, e cada seção surge quando chega na tela (`IntersectionObserver`).
 - **Ícones das linguagens e ferramentas** em `img/icons`, tirados do [Devicon](https://devicon.dev), sem depender de CDN.
 - **Visual editorial**: tipografia grande em Inter Tight, fundo quase preto, amarelo só nos detalhes e um rótulo fixo à esquerda de cada seção.
-- **Paleta de atalhos** com `Ctrl K` (ou `⌘ K` no Mac) para navegar pelas seções e copiar o e-mail.
 - **Acessibilidade:** link para pular ao conteúdo, foco visível, alvos de toque de 44px e respeito ao `prefers-reduced-motion`. Sem JavaScript, todo o conteúdo aparece normalmente.
 
 ## Rodar localmente
