@@ -7,7 +7,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 
 function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith('data-')) node.setAttribute(key, value);
+    else node[key] = value;
+  }
   node.append(...children);
   return node;
 }
@@ -39,28 +43,33 @@ function chip(name) {
 (() => {
   const projects = [
     { title: 'SPSkills, Tecnologias Web', image: 'img/logo-spskills.webp', alt: 'Logo do São Paulo Skills',
+      en: { title: 'SPSkills, Web Technologies', alt: 'São Paulo Skills logo', text: 'My whole journey in skill 17 in one place: one workshop, the qualifying round for the state stage, three more workshops and the state stage, plus 24 practice projects. They range from CSS and SVG layouts to REST APIs, PHP MVC and Vue stores, always timed and offline.', role: 'Competitor, author of every deliverable' },
       url: 'https://github.com/Z4nettx/SENAI-SPSkills-2026',
       text: 'Toda a minha trajetória na ocupação 17 em um só lugar: um workshop, a seletiva para o estadual, mais três workshops e a etapa estadual, além de 24 projetos de treino. Vão de layouts em CSS e SVG a APIs REST, MVC em PHP e lojas em Vue, sempre cronometrados e sem internet.',
       role: 'Competidor, autor de todas as entregas',
       tags: ['Laravel', 'PHP', 'Vue', 'JavaScript', 'MySQL'] },
     { title: 'Calmind', image: 'img/logo-calmind.png', alt: 'Logo do Calmind',
+      en: { alt: 'Calmind logo', text: 'Capstone project about the gap between therapy sessions, based on interviews with psychologists and a patient. Patients log entries and mood, and the psychologist follows tasks, schedule and chat in the app.', role: 'API back-end, in a team of 6' },
       url: 'https://github.com/rbrecci/Calmind',
       site: 'https://rbrecci.github.io/Calmind/',
       text: 'TCC sobre o intervalo entre as sessões de terapia, pensado a partir de entrevistas com psicólogas e uma paciente. O paciente registra relatos e humor, e o psicólogo acompanha tarefas, agenda e conversa pelo app.',
       role: 'Back-end da API, numa equipe de 6',
       tags: ['Laravel', 'MySQL', 'React Native', 'Expo'] },
     { title: 'Liveable', image: 'img/logo-liveable.png', alt: 'Logo da Liveable', light: true,
+      en: { alt: 'Liveable logo', text: 'Property rental platform to list, search, book, favorite and review stays. The Vue front end talks to a Laravel REST API, with login protected by Sanctum.', role: 'Built the Laravel REST API, in a team of 5' },
       url: 'https://github.com/Z4nettx/liveable-app',
       text: 'Plataforma de aluguel de imóveis para anunciar, buscar, reservar, favoritar e avaliar hospedagens. O front em Vue conversa com uma API REST em Laravel, com login protegido pelo Sanctum.',
       role: 'Construção da API REST em Laravel, numa equipe de 5',
       tags: ['Vue', 'TypeScript', 'Laravel', 'MySQL'] },
     { title: 'Diário Católico', art: 'rosary',
+      en: { text: "Born from my prayer routine: it opens straight to the day's rosary mysteries and the matching prayer video, chosen by the day of the week, with no searching.", role: 'Personal project, start to finish' },
       url: 'https://github.com/Z4nettx/DiarioCatolico',
       site: 'https://diariocatolico.vercel.app',
       text: 'Nasceu da minha rotina de oração: abre direto nos mistérios do terço do dia e no vídeo de oração correspondente, escolhidos pelo dia da semana, sem precisar procurar.',
       role: 'Projeto pessoal, do início ao fim',
       tags: ['HTML', 'CSS', 'JavaScript'] },
     { title: 'Cervejaria Dogma', image: 'img/logo-dogma.png', alt: 'Logo da Cervejaria Dogma',
+      en: { alt: 'Cervejaria Dogma logo', text: 'School project, built only for learning: a craft brewery website with login, admin panel, product and supplier CRUD and user registration.', role: 'Scrum Master and PHP and MySQL back-end, in a team of 6' },
       url: 'https://github.com/Z4nettx/SENAI-1DSA-CodingFuture',
       text: 'Projeto escolar, feito só para aprendizagem: site de uma cervejaria artesanal com login, painel de administrador, CRUD de produtos e fornecedores e cadastro de usuários.',
       role: 'Scrum Master e back-end em PHP e MySQL, numa equipe de 6',
@@ -72,23 +81,25 @@ function chip(name) {
     rosary: '<circle cx="150" cy="82" r="48" stroke-dasharray="0.1 18" stroke-width="12"/><path d="M150 130v18M150 146v40M136 160h28"/>',
   };
 
-  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key }) => {
+  $('#project-list').append(...projects.map(({ title, text, role, tags, url, site, image, alt, light, art: key, en }) => {
     const media = el('div', { className: light ? 'media light' : 'media' });
     if (image) {
-      media.append(el('img', { src: image, alt: alt ?? `Tela do projeto ${title}`, loading: 'lazy' }));
+      const img = el('img', { src: image, alt: alt ?? `Tela do projeto ${title}`, loading: 'lazy' });
+      if (en?.alt) img.dataset.enAlt = en.alt;
+      media.append(img);
     } else {
       media.innerHTML = `<svg viewBox="0 0 300 200" aria-hidden="true">${art[key]}</svg>`;
     }
     const links = el('div', { className: 'links' },
-      el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Código' }),
-      ...(site ? [el('a', { href: site, target: '_blank', rel: 'noopener', textContent: 'Ver site' })] : []));
+      el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Código', 'data-en': 'Code' }),
+      ...(site ? [el('a', { href: site, target: '_blank', rel: 'noopener', textContent: 'Ver site', 'data-en': 'View site' })] : []));
     return el('li', { className: 'card' },
       media,
       el('div', { className: 'card-body' },
-        el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: title })),
-        el('p', { textContent: text }),
-        ...(role ? [el('p', { className: 'role' }, el('strong', { textContent: 'Meu papel: ' }), role)] : []),
-        el('ul', { className: 'chips small', ariaLabel: 'Tecnologias' }, ...tags.map(chip)),
+        el('h3', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: title, ...(en?.title && { 'data-en': en.title }) })),
+        el('p', { textContent: text, ...(en?.text && { 'data-en': en.text }) }),
+        ...(role ? [el('p', { className: 'role', innerHTML: `<strong>Meu papel: </strong>${role}`, ...(en?.role && { 'data-en': `<strong>My role: </strong>${en.role}` }) })] : []),
+        el('ul', { className: 'chips small', ariaLabel: 'Tecnologias', 'data-en-aria-label': 'Technologies' }, ...tags.map(chip)),
         links));
   }));
 })();
@@ -187,8 +198,8 @@ function toast(message) {
 
 function copyEmail() {
   navigator.clipboard.writeText($('.email').textContent)
-    .then(() => toast('E-mail copiado'))
-    .catch(() => toast('Não consegui copiar. Selecione o e-mail na página.'));
+    .then(() => toast(t('E-mail copiado', 'Email copied')))
+    .catch(() => toast(t('Não consegui copiar. Selecione o e-mail na página.', 'Could not copy. Select the email on the page.')));
 }
 $('#copy-email').addEventListener('click', copyEmail);
 
@@ -205,3 +216,38 @@ function markSection() {
 addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
+
+/* Idioma: português por padrão; inglês quando a pessoa escolhe EN (a escolha fica salva) ou abre ?lang=en.
+   Cada texto traduzível guarda o original em PT no próprio elemento (data-pt) e a versão em inglês em data-en. */
+let lang = 'pt';
+function t(pt, en) { return lang === 'en' ? en : pt; }
+
+function setLang(next, save = true) {
+  lang = next;
+  document.documentElement.lang = next === 'en' ? 'en' : 'pt-BR';
+  document.querySelectorAll('[data-en]').forEach((node) => {
+    if (node.dataset.pt === undefined) node.dataset.pt = node.innerHTML;
+    node.innerHTML = next === 'en' ? node.dataset.en : node.dataset.pt;
+  });
+  for (const [attr, key] of [['alt', 'enAlt'], ['aria-label', 'enAriaLabel']]) {
+    document.querySelectorAll(`[data-${key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).forEach((node) => {
+      if (node.dataset['pt' + key.slice(2)] === undefined) node.dataset['pt' + key.slice(2)] = node.getAttribute(attr) ?? '';
+      node.setAttribute(attr, next === 'en' ? node.dataset[key] : node.dataset['pt' + key.slice(2)]);
+    });
+  }
+  // Cada idioma aponta para o seu PDF; o botão fixo segue o idioma escolhido.
+  $('#cv-fab').href = next === 'en' ? 'docs/EduardoZanetti-Resume-EN.pdf' : 'docs/EduardoZanetti-Curriculo.pdf';
+  $('#cv-en').parentNode.insertBefore(next === 'en' ? $('#cv-en') : $('#cv-pt'), next === 'en' ? $('#cv-pt') : $('#cv-en'));
+  document.title = next === 'en' ? 'Eduardo Zanetti, full-stack developer' : 'Eduardo Zanetti, desenvolvedor fullstack';
+  $('meta[name="description"]').content = next === 'en'
+    ? 'Portfolio of Eduardo Zanetti, full-stack developer in PHP, Laravel, JavaScript, Vue and MySQL.'
+    : 'Portfólio de Eduardo Zanetti, desenvolvedor fullstack em PHP, Laravel, JavaScript, Vue e MySQL.';
+  document.querySelectorAll('.lang button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lang === next)));
+  if (save) try { localStorage.setItem('lang', next); } catch {}
+}
+
+document.querySelectorAll('.lang button').forEach((button) => button.addEventListener('click', () => setLang(button.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch {}
+const wanted = new URLSearchParams(location.search).get('lang') ?? saved ?? 'pt';
+if (wanted === 'en') setLang('en', false);
