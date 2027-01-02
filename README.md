@@ -20,6 +20,7 @@ Destaques:
 - **Ícones das linguagens e ferramentas** em `img/icons`, tirados do [Devicon](https://devicon.dev), sem depender de CDN.
 - **Visual editorial**: tipografia grande em Inter Tight, fundo quase preto, amarelo só nos detalhes e um rótulo fixo à esquerda de cada seção.
 - **Botão "Ver currículo"** fixo no canto da tela, que abre o PDF de `docs/` em outra aba. Na seção de contato há também o botão "Baixar currículo". O PDF do site não tem telefone.
+- **Português e inglês:** a chave PT/EN no canto da tela troca o site todo (a escolha fica salva, e `?lang=en` abre direto em inglês). Cada idioma tem o seu PDF em `docs/`, ambos sem telefone. Para traduzir um texto novo, basta pôr a versão em inglês em `data-en`.
 - **Acessibilidade:** link para pular ao conteúdo, foco visível, alvos de toque de 44px e respeito ao `prefers-reduced-motion`. Sem JavaScript, todo o conteúdo aparece normalmente.
 
 ## Rodar localmente

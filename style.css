@@ -208,10 +208,16 @@ nav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--accent); }
 
 .footer { display: flex; justify-content: center; text-align: center; padding: 28px var(--gutter); border-top: 1px solid var(--line); font-size: .9rem; color: var(--faint); }
 
+.lang { position: fixed; top: 12px; right: var(--gutter); z-index: 20; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--night) 80%, transparent); backdrop-filter: blur(12px); }
+.lang button { min-width: 44px; min-height: 32px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 .8rem var(--font); letter-spacing: .06em; cursor: pointer; transition: color .2s, background-color .2s; }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--night); }
+@media (min-width: 900px) { .topbar { padding-right: calc(var(--gutter) + 110px); } }
+
 .cv-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--night); font-weight: 500; text-decoration: none; box-shadow: 0 8px 28px rgb(0 0 0 / .45); transition: translate .3s var(--ease), box-shadow .3s; }
 .cv-fab:hover { translate: 0 -3px; box-shadow: 0 12px 32px rgb(0 0 0 / .55); }
 .cv-fab .i { width: 18px; height: 18px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 600px) { .cv-fab { right: 14px; bottom: 14px; padding: 0 16px; } .footer { padding-bottom: 92px; } }
+@media (max-width: 600px) { .cv-fab { right: 14px; bottom: 14px; padding: 0 16px; } .footer { padding-bottom: 92px; } .scroll-hint { bottom: 88px; } .lang { top: 6px; } .lang button { min-width: 38px; min-height: 30px; } }
 
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; translate: -50% 20px; padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--night); font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
 .toast.show { opacity: 1; translate: -50% 0; }
